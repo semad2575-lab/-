@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة المهارات للحياة - لذوي الاحتياجات الخاصة</title>
+<style>
+  :root {
+    --primary: #0d9488;       /* فيروزي */
+    --primary-dark: #0f766e;
+    --accent: #f97316;        /* برتقالي دافئ */
+    --gold: #eab308;
+    --bg: #f0fdfa;
+    --card: #ffffff;
+    --text: #134e4a;
+    --text-light: #5eead4;
+    --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1);
+  }
+
+  body.high-contrast {
+    --primary: #000000;
+    --primary-dark: #111;
+    --accent: #ffff00;
+    --gold: #ffff00;
+    --bg: #000000;
+    --card: #111111;
+    --text: #ffffff;
+    --text-light: #ffff00;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: all 0.3s ease;
+  }
+
+  /* شريط التحكم العلوي */
+  .toolbar {
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+
+  .toolbar button, .toolbar select {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid white;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  .toolbar button:hover, .toolbar select:hover {
+    background: white;
+    color: var(--primary);
+  }
+
+  .toolbar .status {
+    background: var(--accent);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 14px;
+  }
+
+  /* الهيدر */
+  header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    font-size: 1.15rem;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* شريط التقدم */
+  .progress-container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 0 20px;
+  }
+
+  .progress-bar {
+    height: 18px;
+    background: #ccfbf1;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    width: 0%;
+    transition: width 0.6s ease;
+    border-radius: 50px;
+  }
+
+  .progress-text {
+    text-align: center;
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+
+  /* الحاوية الرئيسية */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  section {
+    margin-bottom: 50px;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* البطاقات */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+  }
+
+  .card.completed {
+    border-color: var(--gold);
+  }
+
+  .card.completed::after {
+    content: "✓ مكتمل";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--gold);
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+  }
+
+  .card p {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+  }
+
+  .example {
+    background: #f0fdfa;
+    border-right: 5px solid var(--primary);
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin: 15px 0;
+    font-size: 0.98rem;
+  }
+
+  body.high-contrast .example {
+    background: #222;
+    border-color: var(--accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 8px;
+  }
+
+  .btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.03);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+  }
+
+  .btn-accent:hover {
+    background: #ea580c;
+  }
+
+  /* الشارات */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .badge {
+    background: white;
+    border: 3px solid var(--gold);
+    border-radius: 16px;
+    padding: 15px 20px;
+    text-align: center;
+    min-width: 140px;
+    opacity: 0.35;
+    transition: 0.4s;
+  }
+
+  .badge.earned {
+    opacity: 1;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+  }
+
+  .badge span {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* الاختبار */
+  .quiz-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+  }
+
+  .question {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option {
+    background: #f0fdfa;
+    border: 2px solid #99f6e4;
+    padding: 14px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: 0.2s;
+  }
+
+  body.high-contrast .option {
+    background: #222;
+    border-color: #555;
+  }
+
+  .option:hover {
+    background: #ccfbf1;
+    border-color: var(--primary);
+  }
+
+  .option.correct {
+    background: #bbf7d0 !important;
+    border-color: #16a34a !important;
+  }
+
+  .option.wrong {
+    background: #fecaca !important;
+    border-color: #dc2626 !important;
+  }
+
+  .feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: none;
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.success {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .feedback.error {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .score-box {
+    text-align: center;
+    font-size: 1.4rem;
+    margin: 25px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border-radius: 16px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.7rem; }
+    .toolbar { gap: 8px; }
+    .toolbar button { padding: 7px 12px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- شريط التحكم -->
+<div class="toolbar">
+  <button onclick="changeFont(1)">أ+ تكبير الخط</button>
+  <button onclick="changeFont(-1)">أ- تصغير الخط</button>
+  <button onclick="toggleContrast()">تباين عالي</button>
+  <button onclick="toggleSpeech()" id="speechBtn">🔊 تشغيل القراءة الصوتية</button>
+  <span class="status" id="speechStatus">الصوت: متوقف</span>
+</div>
+
+<!-- الهيدر -->
+<header>
+  <h1>منصة المهارات للحياة</h1>
+  <p>منصة تعليمية عملية موجهة للشباب والكبار من ذوي الاحتياجات الخاصة<br>
+  نركز على المهارات الحقيقية التي تساعدك في حياتك اليومية والعمل</p>
+</header>
+
+<!-- شريط التقدم -->
+<div class="progress-container">
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-text" id="progressText">تقدمك: 0% — أكمل الدروس والاختبار لترفع النسبة</div>
+</div>
+
+<div class="container">
+
+  <!-- الدروس -->
+  <section>
+    <h2>📚 الدروس العملية</h2>
+    <div class="cards">
+
+      <!-- درس 1 -->
+      <div class="card" id="lesson1">
+        <h3>1. المهارات الرقمية الأساسية</h3>
+        <p>تعلم كيفية استخدام الهاتف والإنترنت بأمان، وإرسال رسائل إلكترونية، وحماية بياناتك الشخصية.</p>
+        <div class="example">
+          <strong>مثال تطبيقي:</strong> قبل فتح أي رابط في رسالة واتساب، تأكد أن المرسل معروف لك. الروابط الغريبة قد تكون احتيالية.
+        </div>
+        <button class="btn" onclick="speakText(this.closest('.card').querySelector('p').innerText + ' ' + this.closest('.card').querySelector('.example').innerText)">
+          🔊 استمع للشرح
+        </button>
+        <button class="btn btn-accent" onclick="completeLesson(1)">✓ أنهيت هذا الدرس</button>
+      </div>
+
+      <!-- درس 2 -->
+      <div class="card" id="lesson2">
+        <h3>2. مصطلحات إنجليزية يومية مهمة</h3>
+        <p>كلمات تستخدمها يوميًا في العمل والتسوق والتنقل: Password, Account, Receipt, Appointment, Emergency.</p>
+        <div class="example">
+          <strong>مثال تطبيقي:</strong> عندما يطلب منك موظف البنك "Enter your password"، يعني أدخل كلمة المرور الخاصة بك.
+        </div>
+        <button class="btn" onclick="speakText(this.closest('.card').querySelector('p').innerText + ' ' + this.closest('.card').querySelector('.example').innerText)">
+          🔊 استمع للشرح
+        </button>
+        <button class="btn btn-accent" onclick="completeLesson(2)">✓ أنهيت هذا الدرس</button>
+      </div>
+
+      <!-- درس 3 -->
+      <div class="card" id="lesson3">
+        <h3>3. السلامة والوعي المالي</h3>
+        <p>كيف تحمي أموالك من الاحتيال، وتقرأ الفواتير، وتعرف حقوقك عند الشراء أو التعامل مع البنوك.</p>
+        <div class="example">
+          <strong>مثال تطبيقي:</strong> لا تعطي رقم بطاقتك البنكية أو رمز OTP لأي شخص عبر الهاتف حتى لو قال إنه من البنك.
+        </div>
+        <button class="btn" onclick="speakText(this.closest('.card').querySelector('p').innerText + ' ' + this.closest('.card').querySelector('.example').innerText)">
+          🔊 استمع للشرح
+        </button>
+        <button class="btn btn-accent" onclick="completeLesson(3)">✓ أنهيت هذا الدرس</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- الشارات -->
+  <section>
+    <h2>🏅 شارات الإنجاز</h2>
+    <div class="badges">
+      <div class="badge" id="badge1"><span>💻</span>متعلم رقمي</div>
+      <div class="badge" id="badge2"><span>🗣️</span>متحدث يومي</div>
+      <div class="badge" id="badge3"><span>🛡️</span>واعي ماليًا</div>
+      <div class="badge" id="badge4"><span>🏆</span>أكمل الاختبار</div>
+    </div>
+  </section>
+
+  <!-- الاختبار -->
+  <section>
+    <h2>📝 اختبار سريع (4 أسئلة)</h2>
+    <div class="quiz-card">
+      <div id="quizArea">
+        <div class="question" id="questionText"></div>
+        <div class="options" id="optionsArea"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="btn" id="nextBtn" style="display:none; margin-top:20px;" onclick="nextQuestion()">السؤال التالي ←</button>
+      </div>
+      <div id="resultArea" style="display:none;">
+        <div class="score-box" id="finalScore"></div>
+        <button class="btn btn-accent" onclick="restartQuiz()">إعادة الاختبار</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  منصة المهارات للحياة — صُممت خصيصًا لدعم الشباب والكبار من ذوي الاحتياجات الخاصة<br>
+  جميع الأصوات والتفاعلات تعمل محليًا داخل المتصفح
+</footer>
+
+<script>
+  // ===== الإعدادات =====
+  let fontSize = 16;
+  let speechEnabled = false;
+  let completedLessons = new Set();
+  let currentQuestion = 0;
+  let score = 0;
+  let answered = false;
+
+  const questions = [
+    {
+      q: "ماذا تفعل إذا وصلك رابط غريب في رسالة واتساب من شخص لا تعرفه؟",
+      options: ["أفتحه فورًا", "أتجاهله أو أحذفه", "أرسله لكل أصدقائي", "أضغط عليه وأدخل بياناتي"],
+      correct: 1
+    },
+    {
+      q: "ماذا تعني كلمة Password؟",
+      options: ["رقم الهاتف", "كلمة المرور", "اسم المستخدم", "العنوان"],
+      correct: 1
+    },
+    {
+      q: "هل يجوز أن تعطي رمز OTP لأي شخص عبر الهاتف؟",
+      options: ["نعم إذا قال إنه من البنك", "نعم إذا كان صديقًا", "لا أبدًا", "فقط في حالات الطوارئ"],
+      correct: 2
+    },
+    {
+      q: "ما أفضل طريقة لحماية حساباتك؟",
+      options: ["استخدام نفس كلمة المرور في كل مكان", "كتابة كلمة المرور على ورقة وتركها ظاهرة", "استخدام كلمات مرور قوية ومختلفة", "إعطاء كلمة المرور لشخص تثق به"],
+      correct: 2
+    }
+  ];
+
+  // ===== الصوت =====
+  function playTone(type) {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'success') {
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+      osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.4);
+    } else if (type === 'click') {
+      osc.frequency.value = 800;
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.08);
+    } else if (type === 'error') {
+      osc.frequency.value = 200;
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.3);
+    }
+  }
+
+  function speakText(text) {
+    if (!speechEnabled) {
+      speechEnabled = true;
+      document.getElementById('speechBtn').textContent = '🔇 إيقاف القراءة الصوتية';
+      document.getElementById('speechStatus').textContent = 'الصوت: يعمل';
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ar-SA';
+    utter.rate = 0.92;
+    utter.pitch = 1;
+    window.speechSynthesis.speak(utter);
+    playTone('click');
+  }
+
+  function toggleSpeech() {
+    speechEnabled = !speechEnabled;
+    if (!speechEnabled) {
+      window.speechSynthesis.cancel();
+      document.getElementById('speechBtn').textContent = '🔊 تشغيل القراءة الصوتية';
+      document.getElementById('speechStatus').textContent = 'الصوت: متوقف';
+    } else {
+      document.getElementById('speechBtn').textContent = '🔇 إيقاف القراءة الصوتية';
+      document.getElementById('speechStatus').textContent = 'الصوت: يعمل';
+      speakText('تم تفعيل القراءة الصوتية. اضغط على أي زر استمع للشرح.');
+    }
+  }
+
+  // ===== الخط والتباين =====
+  function changeFont(dir) {
+    fontSize = Math.max(14, Math.min(24, fontSize + dir * 2));
+    document.body.style.fontSize = fontSize + 'px';
+    playTone('click');
+  }
+
+  function toggleContrast() {
+    document.body.classList.toggle('high-contrast');
+    playTone('click');
+  }
+
+  // ===== الدروس =====
+  function completeLesson(num) {
+    if (completedLessons.has(num)) return;
+    completedLessons.add(num);
+    document.getElementById('lesson' + num).classList.add('completed');
+    document.getElementById('badge' + num).classList.add('earned');
+    playTone('success');
+    updateProgress();
+    if (speechEnabled) {
+      speakText('أحسنت! لقد أكملت الدرس رقم ' + num);
+    }
+  }
+
+  function updateProgress() {
+    const total = 4; // 3 دروس + الاختبار
+    let current = completedLessons.size;
+    if (document.getElementById('badge4').classList.contains('earned')) current++;
+    const percent = Math.round((current / total) * 100);
+    document.getElementById('progressFill').style.width = percent + '%';
+    document.getElementById('progressText').textContent = `تقدمك: ${percent}% — ${current} من ${total} مهام مكتملة`;
+  }
+
+  // ===== الاختبار =====
+  function loadQuestion() {
+    answered = false;
+    const q = questions[currentQuestion];
+    document.getElementById('questionText').textContent = (currentQuestion + 1) + '. ' + q.q;
+    const optionsArea = document.getElementById('optionsArea');
+    optionsArea.innerHTML = '';
+    q.options.forEach((opt, i) => {
+      const div = document.createElement('div');
+      div.className = 'option';
+      div.textContent = opt;
+      div.onclick = () => selectOption(i);
+      optionsArea.appendChild(div);
+    });
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('nextBtn').style.display = 'none';
+  }
+
+  function selectOption(index) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQuestion];
+    const options = document.querySelectorAll('.option');
+    options.forEach((opt, i) => {
+      if (i === q.correct) opt.classList.add('correct');
+      if (i === index && i !== q.correct) opt.classList.add('wrong');
+    });
+
+    const feedback = document.getElementById('feedback');
+    if (index === q.correct) {
+      score++;
+      feedback.textContent = 'إجابة صحيحة! أحسنت 👏';
+      feedback.className = 'feedback show success';
+      playTone('success');
+      if (speechEnabled) speakText('إجابة صحيحة. أحسنت');
+    } else {
+      feedback.textContent = 'إجابة غير صحيحة. الإجابة الصحيحة هي: ' + q.options[q.correct];
+      feedback.className = 'feedback show error';
+      playTone('error');
+      if (speechEnabled) speakText('إجابة غير صحيحة');
+    }
+
+    document.getElementById('nextBtn').style.display = 'inline-flex';
+  }
+
+  function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById('quizArea').style.display = 'none';
+    document.getElementById('resultArea').style.display = 'block';
+    const percent = Math.round((score / questions.length) * 100);
+    document.getElementById('finalScore').innerHTML = `
+      نتيجتك: ${score} من ${questions.length}<br>
+      النسبة: ${percent}%
+    `;
+    if (score >= 3) {
+      document.getElementById('badge4').classList.add('earned');
+      playTone('success');
+      if (speechEnabled) speakText('ممتاز! لقد أكملت الاختبار بنجاح');
+    }
+    updateProgress();
+  }
+
+  function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    document.getElementById('quizArea').style.display = 'block';
+    document.getElementById('resultArea').style.display = 'none';
+    document.getElementById('badge4').classList.remove('earned');
+    updateProgress();
+    loadQuestion();
+  }
+
+  // بدء الاختبار
+  loadQuestion();
+</script>
+</body>
+</html>
