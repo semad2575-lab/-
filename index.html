@@ -1,692 +1,1075 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منصة المهارات للحياة - لذوي الاحتياجات الخاصة</title>
-<style>
-  :root {
-    --primary: #0d9488;       /* فيروزي */
-    --primary-dark: #0f766e;
-    --accent: #f97316;        /* برتقالي دافئ */
-    --gold: #eab308;
-    --bg: #f0fdfa;
-    --card: #ffffff;
-    --text: #134e4a;
-    --text-light: #5eead4;
-    --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يد بيد | مهمة مصنع الورقة الخضراء</title>
+  <style>
+    :root {
+      --bg: #0d1b2a;
+      --bg-card: #1b2838;
+      --text: #f0f4f8;
+      --accent-green: #39ff14;
+      --accent-gold: #ffd700;
+      --accent-blue: #00d4ff;
+      --accent-orange: #ff6b35;
+      --leaf: #7CFC00;
+      --border: #39ff14;
+      --focus: #ffd700;
+      --shadow: 0 0 20px rgba(57, 255, 20, 0.35);
+      --radius: 16px;
+      --font-size: 1.1rem;
+    }
 
-  body.high-contrast {
-    --primary: #000000;
-    --primary-dark: #111;
-    --accent: #ffff00;
-    --gold: #ffff00;
-    --bg: #000000;
-    --card: #111111;
-    --text: #ffffff;
-    --text-light: #ffff00;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+      font-size: var(--font-size);
+    }
 
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    transition: all 0.3s ease;
-  }
+    /* ===== Focus قوي جدًا ===== */
+    :focus-visible {
+      outline: 4px solid var(--focus) !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 6px rgba(255, 215, 0, 0.35) !important;
+    }
 
-  /* شريط التحكم العلوي */
-  .toolbar {
-    background: var(--primary);
-    color: white;
-    padding: 12px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    justify-content: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: var(--shadow);
-  }
+    /* ===== Header ===== */
+    header {
+      background: linear-gradient(90deg, #0a1420, #1a2a3a);
+      padding: 1rem 1.5rem;
+      border-bottom: 4px solid var(--accent-green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
 
-  .toolbar button, .toolbar select {
-    background: rgba(255,255,255,0.2);
-    border: 2px solid white;
-    color: white;
-    padding: 8px 16px;
-    border-radius: 50px;
-    font-size: 15px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.2s;
-  }
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      text-shadow: 0 0 12px rgba(57, 255, 20, 0.6);
+    }
 
-  .toolbar button:hover, .toolbar select:hover {
-    background: white;
-    color: var(--primary);
-  }
+    .logo span { color: var(--accent-gold); }
 
-  .toolbar .status {
-    background: var(--accent);
-    padding: 6px 14px;
-    border-radius: 50px;
-    font-size: 14px;
-  }
+    .lesson-title {
+      font-size: 1.2rem;
+      background: var(--bg-card);
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      border: 2px solid var(--accent-gold);
+    }
 
-  /* الهيدر */
-  header {
-    text-align: center;
-    padding: 40px 20px 30px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: white;
-  }
+    /* ===== خريطة التقدم ===== */
+    .progress-map {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1.4rem 1rem;
+      flex-wrap: wrap;
+      background: #0a1420;
+      border-bottom: 2px solid #243447;
+    }
 
-  header h1 {
-    font-size: 2.2rem;
-    margin-bottom: 8px;
-  }
+    .station-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 4px solid #445566;
+      background: var(--bg-card);
+      color: #8899aa;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
 
-  header p {
-    font-size: 1.15rem;
-    opacity: 0.95;
-    max-width: 700px;
-    margin: 0 auto;
-  }
+    .station-btn:hover {
+      transform: scale(1.08);
+      box-shadow: var(--shadow);
+    }
 
-  /* شريط التقدم */
-  .progress-container {
-    max-width: 900px;
-    margin: 25px auto;
-    padding: 0 20px;
-  }
+    .station-btn.active {
+      border-color: var(--accent-green);
+      background: #1a3a2a;
+      color: var(--accent-green);
+      box-shadow: var(--shadow);
+    }
 
-  .progress-bar {
-    height: 18px;
-    background: #ccfbf1;
-    border-radius: 50px;
-    overflow: hidden;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
-  }
+    .station-btn.done {
+      border-color: var(--accent-gold);
+      background: #3a2a10;
+      color: var(--accent-gold);
+    }
 
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--gold));
-    width: 0%;
-    transition: width 0.6s ease;
-    border-radius: 50px;
-  }
+    .station-btn .label {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      color: #aab;
+    }
 
-  .progress-text {
-    text-align: center;
-    margin-top: 8px;
-    font-weight: 600;
-    color: var(--primary-dark);
-  }
+    .connector {
+      width: 40px;
+      height: 6px;
+      background: #334455;
+      border-radius: 3px;
+    }
 
-  /* الحاوية الرئيسية */
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px;
-  }
+    .connector.done { background: var(--accent-gold); }
 
-  section {
-    margin-bottom: 50px;
-  }
+    /* ===== Main ===== */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
 
-  h2 {
-    font-size: 1.8rem;
-    color: var(--primary-dark);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+    .station-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
 
-  /* البطاقات */
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 25px;
-  }
+    .station-panel.active { display: block; }
 
-  .card {
-    background: var(--card);
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: var(--shadow);
-    border: 3px solid transparent;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-  .card:hover {
-    transform: translateY(-6px);
-    border-color: var(--primary);
-  }
+    @media (prefers-reduced-motion: reduce) {
+      .station-panel { animation: none; }
+      * { transition: none !important; }
+    }
 
-  .card.completed {
-    border-color: var(--gold);
-  }
+    h2 {
+      font-size: 1.7rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.7rem;
+      text-align: center;
+    }
 
-  .card.completed::after {
-    content: "✓ مكتمل";
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: var(--gold);
-    color: #000;
-    padding: 4px 12px;
-    border-radius: 50px;
-    font-size: 13px;
-    font-weight: bold;
-  }
+    .desc {
+      text-align: center;
+      font-size: 1.15rem;
+      margin-bottom: 1.4rem;
+      color: #cde;
+    }
 
-  .card h3 {
-    font-size: 1.35rem;
-    margin-bottom: 12px;
-    color: var(--primary-dark);
-  }
+    .card {
+      background: var(--bg-card);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
 
-  .card p {
-    margin-bottom: 15px;
-    font-size: 1.05rem;
-  }
+    /* ===== الورقة ===== */
+    .leaf-container {
+      display: flex;
+      justify-content: center;
+      margin: 1.4rem 0;
+    }
 
-  .example {
-    background: #f0fdfa;
-    border-right: 5px solid var(--primary);
-    padding: 12px 15px;
-    border-radius: 12px;
-    margin: 15px 0;
-    font-size: 0.98rem;
-  }
+    .big-leaf {
+      width: 220px;
+      height: 280px;
+      background: linear-gradient(145deg, #5cff5c, #2ecc71);
+      border: 6px solid #1a7a1a;
+      border-radius: 50% 50% 45% 55% / 60% 60% 40% 40%;
+      position: relative;
+      box-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+      transition: all 0.4s ease;
+    }
 
-  body.high-contrast .example {
-    background: #222;
-    border-color: var(--accent);
-  }
+    .big-leaf::before {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      width: 8px;
+      height: 70%;
+      background: #1a5a1a;
+      transform: translateX(-50%);
+      border-radius: 4px;
+    }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 50px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-    margin-top: 8px;
-  }
+    .big-leaf.glow {
+      background: linear-gradient(145deg, #7CFC00, #39ff14);
+      box-shadow: 0 0 50px rgba(57, 255, 20, 0.9);
+      transform: scale(1.05);
+    }
 
-  .btn:hover {
-    background: var(--primary-dark);
-    transform: scale(1.03);
-  }
+    .big-leaf.dim {
+      background: #3a5a3a;
+      box-shadow: none;
+      opacity: 0.55;
+    }
 
-  .btn-accent {
-    background: var(--accent);
-  }
+    /* ===== أزرار العناصر ===== */
+    .elements-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin: 1.4rem 0;
+    }
 
-  .btn-accent:hover {
-    background: #ea580c;
-  }
+    .element-btn {
+      width: 125px;
+      height: 125px;
+      min-width: 125px;
+      min-height: 125px;
+      border-radius: 20px;
+      border: 5px solid;
+      font-size: 2.9rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      background: #12202e;
+      color: var(--text);
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
 
-  /* الشارات */
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
-    margin-top: 20px;
-  }
+    .element-btn span { font-size: 0.9rem; }
 
-  .badge {
-    background: white;
-    border: 3px solid var(--gold);
-    border-radius: 16px;
-    padding: 15px 20px;
-    text-align: center;
-    min-width: 140px;
-    opacity: 0.35;
-    transition: 0.4s;
-  }
+    .element-btn.sun { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .element-btn.water { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .element-btn.air { border-color: #a0e0ff; color: #a0e0ff; }
 
-  .badge.earned {
-    opacity: 1;
-    transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
-  }
+    .element-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px currentColor;
+    }
 
-  .badge span {
-    font-size: 2rem;
-    display: block;
-    margin-bottom: 6px;
-  }
+    .element-btn.selected {
+      background: #1a3a2a;
+      transform: scale(1.08);
+      box-shadow: 0 0 30px currentColor;
+    }
 
-  /* الاختبار */
-  .quiz-card {
-    background: var(--card);
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: var(--shadow);
-  }
+    /* ===== Drop Zone ===== */
+    .drop-zone {
+      min-height: 100px;
+      border: 4px dashed #445566;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+      padding: 1rem;
+      transition: border-color 0.3s;
+    }
 
-  .question {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-  }
+    .drop-zone.active {
+      border-color: var(--accent-green);
+      background: rgba(57, 255, 20, 0.08);
+    }
 
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+    .drop-item {
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      border: 3px solid;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
 
-  .option {
-    background: #f0fdfa;
-    border: 2px solid #99f6e4;
-    padding: 14px 18px;
-    border-radius: 14px;
-    cursor: pointer;
-    font-size: 1.05rem;
-    transition: 0.2s;
-  }
+    /* ===== أزرار التحكم ===== */
+    .audio-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+    }
 
-  body.high-contrast .option {
-    background: #222;
-    border-color: #555;
-  }
+    .btn {
+      padding: 1rem 1.7rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: 3px solid;
+      cursor: pointer;
+      background: #12202e;
+      color: var(--text);
+      min-height: 52px;
+      transition: all 0.2s;
+    }
 
-  .option:hover {
-    background: #ccfbf1;
-    border-color: var(--primary);
-  }
+    .btn:hover { transform: scale(1.05); }
 
-  .option.correct {
-    background: #bbf7d0 !important;
-    border-color: #16a34a !important;
-  }
+    .btn-primary { border-color: var(--accent-green); color: var(--accent-green); }
+    .btn-primary:hover { background: rgba(57, 255, 20, 0.15); box-shadow: 0 0 20px rgba(57, 255, 20, 0.4); }
 
-  .option.wrong {
-    background: #fecaca !important;
-    border-color: #dc2626 !important;
-  }
+    .btn-secondary { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .btn-hint { border-color: var(--accent-blue); color: var(--accent-blue); }
 
-  .feedback {
-    margin-top: 20px;
-    padding: 15px;
-    border-radius: 12px;
-    font-weight: 600;
-    display: none;
-  }
+    .btn-next {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+      margin: 1.6rem auto 0;
+      display: block;
+      width: 100%;
+      max-width: 340px;
+    }
 
-  .feedback.show {
-    display: block;
-  }
+    .btn-next:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
 
-  .feedback.success {
-    background: #dcfce7;
-    color: #166534;
-  }
+    /* ===== المخرجات ===== */
+    .outputs {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 1.4rem 0;
+    }
 
-  .feedback.error {
-    background: #fee2e2;
-    color: #991b1b;
-  }
+    .output-item {
+      text-align: center;
+      padding: 1.3rem;
+      border-radius: var(--radius);
+      border: 4px solid;
+      min-width: 170px;
+      background: #12202e;
+      cursor: pointer;
+    }
 
-  .score-box {
-    text-align: center;
-    font-size: 1.4rem;
-    margin: 25px 0;
-    padding: 20px;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: white;
-    border-radius: 16px;
-  }
+    .output-item.food { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .output-item.oxygen { border-color: var(--accent-blue); color: var(--accent-blue); }
 
-  footer {
-    text-align: center;
-    padding: 30px;
-    color: var(--primary-dark);
-    font-size: 0.95rem;
-  }
+    .output-item .icon {
+      font-size: 2.9rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
 
-  @media (max-width: 600px) {
-    header h1 { font-size: 1.7rem; }
-    .toolbar { gap: 8px; }
-    .toolbar button { padding: 7px 12px; font-size: 13px; }
-  }
-</style>
+    /* ===== سؤال ===== */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .quiz-btn {
+      padding: 1.25rem;
+      font-size: 1.15rem;
+      border-radius: 14px;
+      border: 4px solid #556677;
+      background: #12202e;
+      color: var(--text);
+      cursor: pointer;
+      text-align: right;
+      min-height: 60px;
+    }
+
+    .quiz-btn:hover { border-color: var(--accent-green); }
+
+    .quiz-btn.correct {
+      border-color: var(--accent-green);
+      background: rgba(57, 255, 20, 0.15);
+    }
+
+    .quiz-btn.wrong {
+      border-color: #ff5555;
+      background: rgba(255, 80, 80, 0.1);
+    }
+
+    /* ===== الإنجاز ===== */
+    .achievement {
+      text-align: center;
+      padding: 2.2rem 1.5rem;
+      border: 5px solid var(--accent-gold);
+      border-radius: 20px;
+      background: linear-gradient(160deg, #1a2a1a, #0d1b2a);
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+    }
+
+    .equation {
+      font-size: 1.4rem;
+      background: #0a1520;
+      padding: 1.3rem;
+      border-radius: 14px;
+      border: 3px solid var(--accent-green);
+      margin: 1.5rem 0;
+      line-height: 1.9;
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .feedback {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: rgba(57, 255, 20, 0.1);
+      border: 2px solid var(--accent-green);
+      text-align: center;
+      font-size: 1.15rem;
+      min-height: 54px;
+    }
+
+    /* ===== شريط الإعدادات ===== */
+    .settings-bar {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: 0.9rem;
+      background: #0a1420;
+      border-top: 2px solid #243447;
+      flex-wrap: wrap;
+      z-index: 100;
+    }
+
+    .settings-bar button {
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      border: 2px solid #556677;
+      background: #12202e;
+      color: #ccd;
+      cursor: pointer;
+      font-size: 1rem;
+      min-height: 44px;
+    }
+
+    .settings-bar button:hover {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    /* ===== أوضاع خاصة ===== */
+    body.high-contrast {
+      --bg: #000;
+      --bg-card: #111;
+      --text: #fff;
+      --accent-green: #00ff00;
+      --accent-gold: #ffff00;
+      --accent-blue: #00ffff;
+    }
+
+    body.large-text {
+      --font-size: 1.35rem;
+    }
+
+    body.xlarge-text {
+      --font-size: 1.55rem;
+    }
+
+    /* ===== Skip Link ===== */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      right: 1rem;
+      background: var(--accent-gold);
+      color: #000;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      font-weight: bold;
+      z-index: 1000;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .element-btn {
+        width: 105px;
+        height: 105px;
+        min-width: 105px;
+        min-height: 105px;
+        font-size: 2.3rem;
+      }
+      .big-leaf {
+        width: 180px;
+        height: 230px;
+      }
+      .station-btn {
+        width: 58px;
+        height: 58px;
+        font-size: 1.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">تخطى إلى المحتوى الرئيسي</a>
 
-<!-- شريط التحكم -->
-<div class="toolbar">
-  <button onclick="changeFont(1)">أ+ تكبير الخط</button>
-  <button onclick="changeFont(-1)">أ- تصغير الخط</button>
-  <button onclick="toggleContrast()">تباين عالي</button>
-  <button onclick="toggleSpeech()" id="speechBtn">🔊 تشغيل القراءة الصوتية</button>
-  <span class="status" id="speechStatus">الصوت: متوقف</span>
-</div>
+  <header role="banner">
+    <div class="logo" aria-label="منصة يد بيد">يد <span>بيد</span></div>
+    <div class="lesson-title">مهمة مصنع الورقة الخضراء 🌿</div>
+  </header>
 
-<!-- الهيدر -->
-<header>
-  <h1>منصة المهارات للحياة</h1>
-  <p>منصة تعليمية عملية موجهة للشباب والكبار من ذوي الاحتياجات الخاصة<br>
-  نركز على المهارات الحقيقية التي تساعدك في حياتك اليومية والعمل</p>
-</header>
+  <!-- خريطة التقدم -->
+  <nav class="progress-map" aria-label="خريطة تقدم الدرس - ٤ محطات">
+    <button class="station-btn active" data-station="1" aria-current="step" aria-label="المحطة الأولى: اكتشاف المكونات">
+      ١
+      <span class="label">اكتشاف</span>
+    </button>
+    <div class="connector" id="conn1" aria-hidden="true"></div>
+    <button class="station-btn" data-station="2" aria-label="المحطة الثانية: تشغيل خط الإنتاج">
+      ٢
+      <span class="label">التشغيل</span>
+    </button>
+    <div class="connector" id="conn2" aria-hidden="true"></div>
+    <button class="station-btn" data-station="3" aria-label="المحطة الثالثة: مخرجات المصنع">
+      ٣
+      <span class="label">المخرجات</span>
+    </button>
+    <div class="connector" id="conn3" aria-hidden="true"></div>
+    <button class="station-btn" data-station="4" aria-label="المحطة الرابعة: بطاقة الإنجاز">
+      ٤
+      <span class="label">الإنجاز</span>
+    </button>
+  </nav>
 
-<!-- شريط التقدم -->
-<div class="progress-container">
-  <div class="progress-bar">
-    <div class="progress-fill" id="progressFill"></div>
+  <main id="main-content">
+    <!-- ========== المحطة ١ ========== -->
+    <section id="station1" class="station-panel active" aria-labelledby="s1-title" role="region">
+      <h2 id="s1-title">المحطة ١: اكتشاف مكونات المصنع</h2>
+      <p class="desc">النبات كائن ذاتي التغذية. يصنع غذاءه داخل الأوراق الخضراء باستخدام ثلاثة عناصر أساسية.</p>
+
+      <div class="card">
+        <div class="leaf-container">
+          <div class="big-leaf" id="leaf1" role="img" aria-label="ورقة نبات كبيرة خضراء تمثل مصنع الغذاء"></div>
+        </div>
+
+        <p style="text-align:center; margin-bottom:1rem;">اضغط على كل عنصر لتسمع دوره:</p>
+
+        <div class="elements-row" role="group" aria-label="مكونات البناء الضوئي">
+          <button class="element-btn sun" data-element="sun" aria-pressed="false" aria-label="الشمس - مصدر الطاقة">
+            ☀️
+            <span>الشمس</span>
+          </button>
+          <button class="element-btn water" data-element="water" aria-pressed="false" aria-label="الماء والأملاح">
+            💧
+            <span>الماء</span>
+          </button>
+          <button class="element-btn air" data-element="air" aria-pressed="false" aria-label="ثاني أكسيد الكربون من الهواء">
+            🌬️
+            <span>الهواء</span>
+          </button>
+        </div>
+
+        <div class="feedback" id="feedback1" aria-live="polite" aria-atomic="true">
+          اضغط على أي عنصر لتبدأ الاستكشاف
+        </div>
+
+        <div class="audio-controls">
+          <button class="btn btn-primary" id="explain1" aria-label="اشرح العنصر المختار بالتفصيل">🔊 اشرح لي أكتر</button>
+          <button class="btn btn-hint" id="hint1" aria-label="احصل على تلميح">💡 تلميح</button>
+        </div>
+      </div>
+
+      <button class="btn btn-next" id="next1">الانتقال للمحطة التالية ←</button>
+    </section>
+
+    <!-- ========== المحطة ٢ ========== -->
+    <section id="station2" class="station-panel" aria-labelledby="s2-title" role="region">
+      <h2 id="s2-title">المحطة ٢: تشغيل خط الإنتاج</h2>
+      <p class="desc">اضغط على العناصر لإدخالها داخل الورقة-المصنع. لا تنسَ مصدر الطاقة!</p>
+
+      <div class="card">
+        <div class="leaf-container">
+          <div class="big-leaf" id="leaf2" role="img" aria-label="ورقة المصنع - حالتها الحالية: فارغة"></div>
+        </div>
+
+        <div class="drop-zone" id="dropZone" role="status" aria-live="polite" aria-label="منطقة إدخال المكونات">
+          <span id="dropText">أدخل المكونات هنا</span>
+        </div>
+
+        <div class="elements-row" role="group" aria-label="إضافة المكونات">
+          <button class="element-btn sun" data-add="sun" aria-pressed="false" aria-label="إضافة ضوء الشمس">
+            ☀️
+            <span>الشمس</span>
+          </button>
+          <button class="element-btn water" data-add="water" aria-pressed="false" aria-label="إضافة الماء">
+            💧
+            <span>الماء</span>
+          </button>
+          <button class="element-btn air" data-add="air" aria-pressed="false" aria-label="إضافة ثاني أكسيد الكربون">
+            🌬️
+            <span>الهواء</span>
+          </button>
+        </div>
+
+        <div class="feedback" id="feedback2" aria-live="assertive" aria-atomic="true">
+          ابدأ بإدخال المكونات داخل الورقة
+        </div>
+
+        <div class="audio-controls">
+          <button class="btn btn-primary" id="explain2">🔊 اشرح لي أكتر</button>
+          <button class="btn btn-hint" id="hint2">💡 تلميح</button>
+          <button class="btn btn-secondary" id="reset2">↺ إعادة</button>
+        </div>
+      </div>
+
+      <button class="btn btn-next" id="next2" disabled aria-disabled="true">الانتقال للمحطة التالية ←</button>
+    </section>
+
+    <!-- ========== المحطة ٣ ========== -->
+    <section id="station3" class="station-panel" aria-labelledby="s3-title" role="region">
+      <h2 id="s3-title">المحطة ٣: مخرجات المصنع</h2>
+      <p class="desc">بعد اكتمال التفاعل، يخرج من الورقة منتجان مهمان جدًا للحياة.</p>
+
+      <div class="card">
+        <div class="outputs" role="group" aria-label="نواتج البناء الضوئي">
+          <div class="output-item food" tabindex="0" role="button" aria-label="غذاء النبات - السكر والنشا">
+            <span class="icon" aria-hidden="true">🍬</span>
+            <strong>غذاء النبات</strong>
+            <p style="font-size:0.95rem; margin-top:0.4rem;">سكر / نشا ينتقل لباقي أجزاء النبات لينمو</p>
+          </div>
+          <div class="output-item oxygen" tabindex="0" role="button" aria-label="غاز الأكسجين">
+            <span class="icon" aria-hidden="true">💨</span>
+            <strong>غاز الأكسجين</strong>
+            <p style="font-size:0.95rem; margin-top:0.4rem;">ينطلق في الهواء وتتنفسه الكائنات الحية</p>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback3" aria-live="polite">
+          اضغط على أي مخرج لتسمع المزيد
+        </div>
+
+        <hr style="border:none; border-top:2px solid #334455; margin:1.8rem 0;" aria-hidden="true" />
+
+        <h3 style="text-align:center; color:var(--accent-gold); margin-bottom:0.8rem;">سؤال سريع (بدون درجات!)</h3>
+        <p style="text-align:center; margin-bottom:1rem;" id="quiz-question">
+          تخيل إننا حطينا نبتة خضراء جوه صندوق مقفول تمامًا عن الضوء لمدة أسبوع..<br>
+          تفتكر إيه اللي هيحصل لأوراقها؟
+        </p>
+
+        <div class="quiz-options" role="group" aria-labelledby="quiz-question">
+          <button class="quiz-btn" data-answer="wrong">الأوراق هتفضل خضرا وزي ما هي</button>
+          <button class="quiz-btn" data-answer="correct">الأوراق هتبهت أو تصفر لأن المصنع توقف بدون ضوء</button>
+        </div>
+
+        <div class="feedback" id="quizFeedback" aria-live="assertive" style="margin-top:1rem;"></div>
+      </div>
+
+      <button class="btn btn-next" id="next3">الانتقال للمحطة الأخيرة ←</button>
+    </section>
+
+    <!-- ========== المحطة ٤ ========== -->
+    <section id="station4" class="station-panel" aria-labelledby="s4-title" role="region">
+      <div class="achievement">
+        <h2 id="s4-title">🎉 أحسنت! أكملت المهمة</h2>
+        <p style="font-size:1.25rem; margin:1rem 0;">أنت الآن تعرف كيف يعمل مصنع الورقة الخضراء</p>
+
+        <div class="equation" id="equation" tabindex="0">
+          ماء + ثاني أكسيد الكربون + ضوء الشمس<br>
+          (داخل الورقة الخضراء)<br>
+          = غذاء النبات + أكسجين
+        </div>
+
+        <div class="audio-controls" style="margin-top:1.5rem;">
+          <button class="btn btn-primary" id="readEquation">🔊 اقرأ الملخص</button>
+          <button class="btn btn-secondary" id="restart">↺ ابدأ من جديد</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- شريط الإعدادات -->
+  <div class="settings-bar" role="toolbar" aria-label="إعدادات الوصول">
+    <button id="toggleSpeech" aria-pressed="true">🔊 الصوت مفعّل</button>
+    <button id="slowerSpeech">🐢 أبطأ</button>
+    <button id="fasterSpeech">🐇 أسرع</button>
+    <button id="toggleContrast">◐ تباين عالي</button>
+    <button id="toggleFontSize">🔤 حجم الخط</button>
   </div>
-  <div class="progress-text" id="progressText">تقدمك: 0% — أكمل الدروس والاختبار لترفع النسبة</div>
-</div>
 
-<div class="container">
+  <script>
+    // ========== إعدادات الصوت ==========
+    let speechEnabled = true;
+    let speechRate = 0.95;
+    const synth = window.speechSynthesis;
 
-  <!-- الدروس -->
-  <section>
-    <h2>📚 الدروس العملية</h2>
-    <div class="cards">
-
-      <!-- درس 1 -->
-      <div class="card" id="lesson1">
-        <h3>1. المهارات الرقمية الأساسية</h3>
-        <p>تعلم كيفية استخدام الهاتف والإنترنت بأمان، وإرسال رسائل إلكترونية، وحماية بياناتك الشخصية.</p>
-        <div class="example">
-          <strong>مثال تطبيقي:</strong> قبل فتح أي رابط في رسالة واتساب، تأكد أن المرسل معروف لك. الروابط الغريبة قد تكون احتيالية.
-        </div>
-        <button class="btn" onclick="speakText(this.closest('.card').querySelector('p').innerText + ' ' + this.closest('.card').querySelector('.example').innerText)">
-          🔊 استمع للشرح
-        </button>
-        <button class="btn btn-accent" onclick="completeLesson(1)">✓ أنهيت هذا الدرس</button>
-      </div>
-
-      <!-- درس 2 -->
-      <div class="card" id="lesson2">
-        <h3>2. مصطلحات إنجليزية يومية مهمة</h3>
-        <p>كلمات تستخدمها يوميًا في العمل والتسوق والتنقل: Password, Account, Receipt, Appointment, Emergency.</p>
-        <div class="example">
-          <strong>مثال تطبيقي:</strong> عندما يطلب منك موظف البنك "Enter your password"، يعني أدخل كلمة المرور الخاصة بك.
-        </div>
-        <button class="btn" onclick="speakText(this.closest('.card').querySelector('p').innerText + ' ' + this.closest('.card').querySelector('.example').innerText)">
-          🔊 استمع للشرح
-        </button>
-        <button class="btn btn-accent" onclick="completeLesson(2)">✓ أنهيت هذا الدرس</button>
-      </div>
-
-      <!-- درس 3 -->
-      <div class="card" id="lesson3">
-        <h3>3. السلامة والوعي المالي</h3>
-        <p>كيف تحمي أموالك من الاحتيال، وتقرأ الفواتير، وتعرف حقوقك عند الشراء أو التعامل مع البنوك.</p>
-        <div class="example">
-          <strong>مثال تطبيقي:</strong> لا تعطي رقم بطاقتك البنكية أو رمز OTP لأي شخص عبر الهاتف حتى لو قال إنه من البنك.
-        </div>
-        <button class="btn" onclick="speakText(this.closest('.card').querySelector('p').innerText + ' ' + this.closest('.card').querySelector('.example').innerText)">
-          🔊 استمع للشرح
-        </button>
-        <button class="btn btn-accent" onclick="completeLesson(3)">✓ أنهيت هذا الدرس</button>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- الشارات -->
-  <section>
-    <h2>🏅 شارات الإنجاز</h2>
-    <div class="badges">
-      <div class="badge" id="badge1"><span>💻</span>متعلم رقمي</div>
-      <div class="badge" id="badge2"><span>🗣️</span>متحدث يومي</div>
-      <div class="badge" id="badge3"><span>🛡️</span>واعي ماليًا</div>
-      <div class="badge" id="badge4"><span>🏆</span>أكمل الاختبار</div>
-    </div>
-  </section>
-
-  <!-- الاختبار -->
-  <section>
-    <h2>📝 اختبار سريع (4 أسئلة)</h2>
-    <div class="quiz-card">
-      <div id="quizArea">
-        <div class="question" id="questionText"></div>
-        <div class="options" id="optionsArea"></div>
-        <div class="feedback" id="feedback"></div>
-        <button class="btn" id="nextBtn" style="display:none; margin-top:20px;" onclick="nextQuestion()">السؤال التالي ←</button>
-      </div>
-      <div id="resultArea" style="display:none;">
-        <div class="score-box" id="finalScore"></div>
-        <button class="btn btn-accent" onclick="restartQuiz()">إعادة الاختبار</button>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<footer>
-  منصة المهارات للحياة — صُممت خصيصًا لدعم الشباب والكبار من ذوي الاحتياجات الخاصة<br>
-  جميع الأصوات والتفاعلات تعمل محليًا داخل المتصفح
-</footer>
-
-<script>
-  // ===== الإعدادات =====
-  let fontSize = 16;
-  let speechEnabled = false;
-  let completedLessons = new Set();
-  let currentQuestion = 0;
-  let score = 0;
-  let answered = false;
-
-  const questions = [
-    {
-      q: "ماذا تفعل إذا وصلك رابط غريب في رسالة واتساب من شخص لا تعرفه؟",
-      options: ["أفتحه فورًا", "أتجاهله أو أحذفه", "أرسله لكل أصدقائي", "أضغط عليه وأدخل بياناتي"],
-      correct: 1
-    },
-    {
-      q: "ماذا تعني كلمة Password؟",
-      options: ["رقم الهاتف", "كلمة المرور", "اسم المستخدم", "العنوان"],
-      correct: 1
-    },
-    {
-      q: "هل يجوز أن تعطي رمز OTP لأي شخص عبر الهاتف؟",
-      options: ["نعم إذا قال إنه من البنك", "نعم إذا كان صديقًا", "لا أبدًا", "فقط في حالات الطوارئ"],
-      correct: 2
-    },
-    {
-      q: "ما أفضل طريقة لحماية حساباتك؟",
-      options: ["استخدام نفس كلمة المرور في كل مكان", "كتابة كلمة المرور على ورقة وتركها ظاهرة", "استخدام كلمات مرور قوية ومختلفة", "إعطاء كلمة المرور لشخص تثق به"],
-      correct: 2
+    function speak(text, priority = false) {
+      if (!speechEnabled || !synth) return;
+      if (priority) synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-SA';
+      u.rate = speechRate;
+      u.pitch = 1.05;
+      const voices = synth.getVoices();
+      const arVoice = voices.find(v => v.lang.startsWith('ar'));
+      if (arVoice) u.voice = arVoice;
+      synth.speak(u);
     }
-  ];
 
-  // ===== الصوت =====
-  function playTone(type) {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+    // ========== حالة الدرس ==========
+    let currentStation = 1;
+    const discovered = { sun: false, water: false, air: false };
+    const added = { sun: false, water: false, air: false };
+    let fontLevel = 0; // 0 عادي، 1 كبير، 2 أكبر
 
-    if (type === 'success') {
-      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-      osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
-      osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
-      gain.gain.setValueAtTime(0.3, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.4);
-    } else if (type === 'click') {
-      osc.frequency.value = 800;
-      gain.gain.setValueAtTime(0.15, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.08);
-    } else if (type === 'error') {
-      osc.frequency.value = 200;
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.3);
+    // ========== التنقل ==========
+    function goToStation(n) {
+      document.querySelectorAll('.station-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('station' + n);
+      panel.classList.add('active');
+
+      document.querySelectorAll('.station-btn').forEach(btn => {
+        const s = parseInt(btn.dataset.station);
+        btn.classList.remove('active');
+        btn.removeAttribute('aria-current');
+        if (s === n) {
+          btn.classList.add('active');
+          btn.setAttribute('aria-current', 'step');
+        }
+        if (s < n) btn.classList.add('done');
+        else if (s > n) btn.classList.remove('done');
+      });
+
+      for (let i = 1; i <= 3; i++) {
+        const c = document.getElementById('conn' + i);
+        if (i < n) c.classList.add('done');
+        else c.classList.remove('done');
+      }
+
+      currentStation = n;
+
+      // نقل التركيز لعنوان المحطة
+      const title = document.getElementById('s' + n + '-title');
+      if (title) {
+        title.setAttribute('tabindex', '-1');
+        title.focus();
+      }
+
+      const titles = {
+        1: 'المحطة الأولى: اكتشاف مكونات المصنع',
+        2: 'المحطة الثانية: تشغيل خط الإنتاج',
+        3: 'المحطة الثالثة: مخرجات المصنع',
+        4: 'المحطة الرابعة: بطاقة الإنجاز. أحسنت!'
+      };
+      speak(titles[n], true);
     }
-  }
 
-  function speakText(text) {
-    if (!speechEnabled) {
-      speechEnabled = true;
-      document.getElementById('speechBtn').textContent = '🔇 إيقاف القراءة الصوتية';
-      document.getElementById('speechStatus').textContent = 'الصوت: يعمل';
-    }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'ar-SA';
-    utter.rate = 0.92;
-    utter.pitch = 1;
-    window.speechSynthesis.speak(utter);
-    playTone('click');
-  }
-
-  function toggleSpeech() {
-    speechEnabled = !speechEnabled;
-    if (!speechEnabled) {
-      window.speechSynthesis.cancel();
-      document.getElementById('speechBtn').textContent = '🔊 تشغيل القراءة الصوتية';
-      document.getElementById('speechStatus').textContent = 'الصوت: متوقف';
-    } else {
-      document.getElementById('speechBtn').textContent = '🔇 إيقاف القراءة الصوتية';
-      document.getElementById('speechStatus').textContent = 'الصوت: يعمل';
-      speakText('تم تفعيل القراءة الصوتية. اضغط على أي زر استمع للشرح.');
-    }
-  }
-
-  // ===== الخط والتباين =====
-  function changeFont(dir) {
-    fontSize = Math.max(14, Math.min(24, fontSize + dir * 2));
-    document.body.style.fontSize = fontSize + 'px';
-    playTone('click');
-  }
-
-  function toggleContrast() {
-    document.body.classList.toggle('high-contrast');
-    playTone('click');
-  }
-
-  // ===== الدروس =====
-  function completeLesson(num) {
-    if (completedLessons.has(num)) return;
-    completedLessons.add(num);
-    document.getElementById('lesson' + num).classList.add('completed');
-    document.getElementById('badge' + num).classList.add('earned');
-    playTone('success');
-    updateProgress();
-    if (speechEnabled) {
-      speakText('أحسنت! لقد أكملت الدرس رقم ' + num);
-    }
-  }
-
-  function updateProgress() {
-    const total = 4; // 3 دروس + الاختبار
-    let current = completedLessons.size;
-    if (document.getElementById('badge4').classList.contains('earned')) current++;
-    const percent = Math.round((current / total) * 100);
-    document.getElementById('progressFill').style.width = percent + '%';
-    document.getElementById('progressText').textContent = `تقدمك: ${percent}% — ${current} من ${total} مهام مكتملة`;
-  }
-
-  // ===== الاختبار =====
-  function loadQuestion() {
-    answered = false;
-    const q = questions[currentQuestion];
-    document.getElementById('questionText').textContent = (currentQuestion + 1) + '. ' + q.q;
-    const optionsArea = document.getElementById('optionsArea');
-    optionsArea.innerHTML = '';
-    q.options.forEach((opt, i) => {
-      const div = document.createElement('div');
-      div.className = 'option';
-      div.textContent = opt;
-      div.onclick = () => selectOption(i);
-      optionsArea.appendChild(div);
-    });
-    document.getElementById('feedback').className = 'feedback';
-    document.getElementById('nextBtn').style.display = 'none';
-  }
-
-  function selectOption(index) {
-    if (answered) return;
-    answered = true;
-    const q = questions[currentQuestion];
-    const options = document.querySelectorAll('.option');
-    options.forEach((opt, i) => {
-      if (i === q.correct) opt.classList.add('correct');
-      if (i === index && i !== q.correct) opt.classList.add('wrong');
+    document.querySelectorAll('.station-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = parseInt(btn.dataset.station);
+        if (s <= currentStation) goToStation(s);
+      });
     });
 
-    const feedback = document.getElementById('feedback');
-    if (index === q.correct) {
-      score++;
-      feedback.textContent = 'إجابة صحيحة! أحسنت 👏';
-      feedback.className = 'feedback show success';
-      playTone('success');
-      if (speechEnabled) speakText('إجابة صحيحة. أحسنت');
-    } else {
-      feedback.textContent = 'إجابة غير صحيحة. الإجابة الصحيحة هي: ' + q.options[q.correct];
-      feedback.className = 'feedback show error';
-      playTone('error');
-      if (speechEnabled) speakText('إجابة غير صحيحة');
+    // ========== المحطة ١ ==========
+    const elementInfo = {
+      sun: {
+        name: 'ضوء الشمس',
+        short: 'ضوء الشمس هو مصدر الطاقة الذي يشغّل مصنع الورقة.',
+        long: 'ضوء الشمس هو الطاقة الأساسية. بدون ضوء الشمس، لا تستطيع الورقة تحويل الماء وثاني أكسيد الكربون إلى غذاء. الكلوروفيل الأخضر يمتص الضوء ويستخدمه في التفاعل.'
+      },
+      water: {
+        name: 'الماء والأملاح',
+        short: 'يمتص الجذر الماء والأملاح من التربة ويرسلها عبر الساق إلى الورقة.',
+        long: 'الماء يدخل من الجذور ويصعد عبر الساق إلى الأوراق. يحمل معه الأملاح المعدنية الضرورية. بدون ماء لا يحدث البناء الضوئي.'
+      },
+      air: {
+        name: 'ثاني أكسيد الكربون',
+        short: 'يدخل ثاني أكسيد الكربون من الهواء عبر فتحات صغيرة في الورقة تسمى الثغور.',
+        long: 'ثاني أكسيد الكربون غاز موجود في الهواء. يدخل الورقة من خلال فتحات دقيقة تسمى الثغور. النبات يستخدم الكربون لبناء جزيئات السكر.'
+      }
+    };
+
+    document.querySelectorAll('[data-element]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.element;
+        discovered[key] = true;
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+        speak(elementInfo[key].short, true);
+        document.getElementById('feedback1').textContent = elementInfo[key].short;
+        playTone(key);
+      });
+    });
+
+    document.getElementById('explain1').addEventListener('click', () => {
+      const selected = Object.keys(discovered).find(k => discovered[k]);
+      if (selected) {
+        speak(elementInfo[selected].long, true);
+      } else {
+        speak('اضغط أولاً على أحد العناصر الثلاثة: الشمس أو الماء أو الهواء، ثم اضغط اشرح لي أكتر.', true);
+      }
+    });
+
+    document.getElementById('hint1').addEventListener('click', () => {
+      speak('ابدأ بالشمس لأنها مصدر الطاقة، ثم الماء، ثم الهواء. كل عنصر له دور مهم.', true);
+    });
+
+    document.getElementById('next1').addEventListener('click', () => goToStation(2));
+
+    // ========== المحطة ٢ ==========
+    function updateDropZone() {
+      const zone = document.getElementById('dropZone');
+      const leaf = document.getElementById('leaf2');
+      zone.innerHTML = '';
+      let count = 0;
+
+      ['sun', 'water', 'air'].forEach(k => {
+        if (added[k]) {
+          count++;
+          const span = document.createElement('span');
+          span.className = 'drop-item';
+          span.style.borderColor = k === 'sun' ? 'var(--accent-gold)' :
+                                   k === 'water' ? 'var(--accent-blue)' : '#a0e0ff';
+          span.textContent = k === 'sun' ? '☀️ شمس' : k === 'water' ? '💧 ماء' : '🌬️ هواء';
+          zone.appendChild(span);
+        }
+      });
+
+      if (count === 0) {
+        zone.innerHTML = '<span id="dropText">أدخل المكونات هنا</span>';
+        leaf.classList.remove('glow', 'dim');
+        leaf.setAttribute('aria-label', 'ورقة المصنع - حالتها الحالية: فارغة');
+      } else if (count < 3) {
+        leaf.classList.add('dim');
+        leaf.classList.remove('glow');
+        leaf.setAttribute('aria-label', 'ورقة المصنع - باهتة لأن المكونات غير مكتملة');
+        if (!added.sun && (added.water || added.air)) {
+          const msg = 'المكونات وصلت، لكن المصنع متوقف! ينقصنا مصدر الطاقة الذي يشغّل العملية.';
+          document.getElementById('feedback2').textContent = msg;
+          speak(msg, true);
+        } else {
+          document.getElementById('feedback2').textContent = 'أضف باقي المكونات...';
+        }
+      } else {
+        leaf.classList.remove('dim');
+        leaf.classList.add('glow');
+        leaf.setAttribute('aria-label', 'ورقة المصنع - مضيئة وتعمل بنجاح');
+        const msg = 'رائع! المصنع يعمل. الورقة تصنع الغذاء وتنتج الأكسجين.';
+        document.getElementById('feedback2').textContent = msg;
+        speak(msg, true);
+        playSuccess();
+        const nextBtn = document.getElementById('next2');
+        nextBtn.disabled = false;
+        nextBtn.removeAttribute('aria-disabled');
+        nextBtn.focus();
+      }
     }
 
-    document.getElementById('nextBtn').style.display = 'inline-flex';
-  }
+    document.querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.add;
+        if (added[key]) return;
+        added[key] = true;
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+        playTone(key);
+        updateDropZone();
+      });
+    });
 
-  function nextQuestion() {
-    currentQuestion++;
-    if (currentQuestion < questions.length) {
-      loadQuestion();
-    } else {
-      showResult();
+    document.getElementById('reset2').addEventListener('click', () => {
+      Object.keys(added).forEach(k => added[k] = false);
+      document.querySelectorAll('[data-add]').forEach(b => {
+        b.classList.remove('selected');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      const nextBtn = document.getElementById('next2');
+      nextBtn.disabled = true;
+      nextBtn.setAttribute('aria-disabled', 'true');
+      updateDropZone();
+      document.getElementById('feedback2').textContent = 'تم إعادة ضبط المكونات. ابدأ من جديد.';
+      speak('تم إعادة الضبط. أدخل المكونات مرة أخرى.', true);
+    });
+
+    document.getElementById('explain2').addEventListener('click', () => {
+      speak('التفاعل داخل الورقة يحتاج الماء وثاني أكسيد الكربون وضوء الشمس معًا. الضوء هو الطاقة التي تشغّل التفاعل الكيميائي.', true);
+    });
+
+    document.getElementById('hint2').addEventListener('click', () => {
+      speak('تأكد أنك أضفت الشمس. بدون ضوء الشمس المصنع لا يعمل حتى لو وُجد الماء والهواء.', true);
+    });
+
+    document.getElementById('next2').addEventListener('click', () => goToStation(3));
+
+    // ========== المحطة ٣ ==========
+    document.querySelectorAll('.output-item').forEach(item => {
+      item.addEventListener('click', activateOutput);
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateOutput.call(item);
+        }
+      });
+    });
+
+    function activateOutput() {
+      if (this.classList.contains('food')) {
+        speak('غذاء النبات هو السكر أو النشا. ينتقل إلى باقي أجزاء النبات ليساعده على النمو والتخزين.', true);
+        document.getElementById('feedback3').textContent = 'غذاء النبات ينتقل لباقي الأجزاء لينمو.';
+      } else {
+        speak('غاز الأكسجين ينطلق من الورقة إلى الهواء. نحن والكائنات الحية الأخرى نتنفسه لنعيش.', true);
+        document.getElementById('feedback3').textContent = 'الأكسجين يخرج للهواء ونتنفسه جميعًا.';
+      }
     }
-  }
 
-  function showResult() {
-    document.getElementById('quizArea').style.display = 'none';
-    document.getElementById('resultArea').style.display = 'block';
-    const percent = Math.round((score / questions.length) * 100);
-    document.getElementById('finalScore').innerHTML = `
-      نتيجتك: ${score} من ${questions.length}<br>
-      النسبة: ${percent}%
-    `;
-    if (score >= 3) {
-      document.getElementById('badge4').classList.add('earned');
-      playTone('success');
-      if (speechEnabled) speakText('ممتاز! لقد أكملت الاختبار بنجاح');
+    document.querySelectorAll('.quiz-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.quiz-btn').forEach(b => {
+          b.classList.remove('correct', 'wrong');
+          b.disabled = true;
+        });
+        if (btn.dataset.answer === 'correct') {
+          btn.classList.add('correct');
+          const msg = 'إجابة صحيحة! بدون ضوء الشمس يتوقف مصنع الورقة، فتصفر الأوراق تدريجيًا.';
+          document.getElementById('quizFeedback').textContent = msg;
+          speak(msg, true);
+          playSuccess();
+        } else {
+          btn.classList.add('wrong');
+          const msg = 'ليس تمامًا. بدون ضوء، المصنع يتوقف والأوراق تفقد لونها الأخضر تدريجيًا.';
+          document.getElementById('quizFeedback').textContent = msg;
+          speak(msg, true);
+        }
+      });
+    });
+
+    document.getElementById('next3').addEventListener('click', () => {
+      goToStation(4);
+      playSuccess();
+    });
+
+    // ========== المحطة ٤ ==========
+    document.getElementById('readEquation').addEventListener('click', () => {
+      speak('معادلة البناء الضوئي بكلمات بسيطة: ماء زائد ثاني أكسيد الكربون زائد ضوء الشمس، داخل الورقة الخضراء، يساوي غذاء النبات زائد أكسجين.', true);
+    });
+
+    document.getElementById('restart').addEventListener('click', () => {
+      Object.keys(discovered).forEach(k => discovered[k] = false);
+      Object.keys(added).forEach(k => added[k] = false);
+      document.querySelectorAll('.element-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      document.getElementById('next2').disabled = true;
+      document.getElementById('next2').setAttribute('aria-disabled', 'true');
+      document.querySelectorAll('.quiz-btn').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('correct', 'wrong');
+      });
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('feedback1').textContent = 'اضغط على أي عنصر لتبدأ الاستكشاف';
+      document.getElementById('feedback2').textContent = 'ابدأ بإدخال المكونات داخل الورقة';
+      document.getElementById('feedback3').textContent = 'اضغط على أي مخرج لتسمع المزيد';
+      updateDropZone();
+      goToStation(1);
+    });
+
+    // ========== إعدادات الوصول ==========
+    document.getElementById('toggleSpeech').addEventListener('click', function() {
+      speechEnabled = !speechEnabled;
+      this.textContent = speechEnabled ? '🔊 الصوت مفعّل' : '🔇 الصوت متوقف';
+      this.setAttribute('aria-pressed', speechEnabled);
+      if (!speechEnabled) synth.cancel();
+      speak(speechEnabled ? 'تم تفعيل الصوت' : 'تم إيقاف الصوت', true);
+    });
+
+    document.getElementById('slowerSpeech').addEventListener('click', () => {
+      speechRate = Math.max(0.6, speechRate - 0.1);
+      speak('سرعة الكلام الآن أبطأ', true);
+    });
+
+    document.getElementById('fasterSpeech').addEventListener('click', () => {
+      speechRate = Math.min(1.3, speechRate + 0.1);
+      speak('سرعة الكلام الآن أسرع', true);
+    });
+
+    document.getElementById('toggleContrast').addEventListener('click', function() {
+      document.body.classList.toggle('high-contrast');
+      const isOn = document.body.classList.contains('high-contrast');
+      this.setAttribute('aria-pressed', isOn);
+      speak(isOn ? 'تم تفعيل التباين العالي' : 'تم إيقاف التباين العالي', true);
+    });
+
+    document.getElementById('toggleFontSize').addEventListener('click', function() {
+      fontLevel = (fontLevel + 1) % 3;
+      document.body.classList.remove('large-text', 'xlarge-text');
+      if (fontLevel === 1) {
+        document.body.classList.add('large-text');
+        speak('حجم الخط كبير', true);
+      } else if (fontLevel === 2) {
+        document.body.classList.add('xlarge-text');
+        speak('حجم الخط أكبر', true);
+      } else {
+        speak('حجم الخط عادي', true);
+      }
+    });
+
+    // ========== أصوات بسيطة ==========
+    function playTone(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'sun') { osc.frequency.value = 520; osc.type = 'sine'; }
+        else if (type === 'water') { osc.frequency.value = 380; osc.type = 'triangle'; }
+        else { osc.frequency.value = 440; osc.type = 'sine'; }
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+      } catch (e) {}
     }
-    updateProgress();
-  }
 
-  function restartQuiz() {
-    currentQuestion = 0;
-    score = 0;
-    document.getElementById('quizArea').style.display = 'block';
-    document.getElementById('resultArea').style.display = 'none';
-    document.getElementById('badge4').classList.remove('earned');
-    updateProgress();
-    loadQuestion();
-  }
+    function playSuccess() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523, 659, 784];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.frequency.value = freq;
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.15);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.15 + 0.25);
+          osc.start(ctx.currentTime + i * 0.15);
+          osc.stop(ctx.currentTime + i * 0.15 + 0.25);
+        });
+      } catch (e) {}
+    }
 
-  // بدء الاختبار
-  loadQuestion();
-</script>
+    // ترحيب
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        speak('مرحبًا بك في منصة يد بيد. مهمة مصنع الورقة الخضراء. استخدم تب للانتقال بين العناصر، أو اضغط على الأزرار مباشرة.', true);
+      }, 700);
+    });
+  </script>
 </body>
-</html>
+  </html>
