@@ -6,572 +6,1051 @@
 <title>مهمة مصنع الورقة الخضراء</title>
 <style>
   :root {
-    --bg: #0f172a;          /* كحلي غامق مريح */
-    --card: #1e293b;
-    --text: #f1f5f9;
-    --accent: #fbbf24;      /* أصفر ذهبي */
-    --green: #4ade80;
-    --blue: #38bdf8;
-    --border: #334155;
+    --bg: #1a2332;
+    --bg-card: #243044;
+    --text: #f0f4f8;
+    --accent: #f5c542;
+    --water: #4fc3f7;
+    --leaf: #7dd87d;
+    --leaf-bright: #a8f0a8;
+    --co2: #b0bec5;
+    --success: #66bb6a;
+    --danger: #ef5350;
+    --border: #3a4a5c;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
   body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    line-height: 1.7;
-    font-size: 1.25rem;
+    line-height: 1.6;
+    font-size: 18px;
   }
 
+  /* Header & Progress */
   header {
-    background: #020617;
-    padding: 1.2rem 1.5rem;
-    border-bottom: 3px solid var(--accent);
+    background: #121a26;
+    padding: 16px 20px;
+    border-bottom: 4px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .progress-map {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    gap: 8px;
+    max-width: 900px;
+    margin: 0 auto;
     flex-wrap: wrap;
-    gap: 1rem;
   }
 
-  h1 {
-    font-size: 1.8rem;
+  .station-btn {
+    flex: 1;
+    min-width: 140px;
+    background: var(--bg-card);
+    border: 3px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 8px;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    outline: none;
+  }
+
+  .station-btn:hover, .station-btn:focus {
+    border-color: var(--accent);
+    background: #2c3a50;
+    transform: translateY(-2px);
+  }
+
+  .station-btn.active {
+    border-color: var(--accent);
+    background: #3a4d6a;
+    box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.35);
+  }
+
+  .station-btn.done {
+    border-color: var(--success);
+    background: #2a3f35;
+  }
+
+  .station-btn .num {
+    display: block;
+    font-size: 1.4rem;
     color: var(--accent);
+    margin-bottom: 4px;
   }
 
-  .progress {
-    display: flex;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-
-  .station-dot {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 1.1rem;
-    border: 3px solid transparent;
-    transition: 0.3s;
-  }
-
-  .station-dot.active {
-    background: var(--accent);
-    color: #000;
-    border-color: #fff;
-    transform: scale(1.15);
-  }
-
-  .station-dot.done {
-    background: var(--green);
-    color: #000;
-  }
-
+  /* Main layout */
   main {
     max-width: 960px;
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: 24px 16px 80px;
   }
 
   .station {
     display: none;
-    background: var(--card);
-    border-radius: 20px;
-    padding: 2rem;
-    border: 3px solid var(--border);
-    margin-bottom: 2rem;
+    animation: fadeIn 0.4s ease;
   }
 
-  .station.active { display: block; animation: fadeIn 0.5s; }
+  .station.active {
+    display: block;
+  }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   h2 {
-    font-size: 1.9rem;
+    font-size: 1.7rem;
     color: var(--accent);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
+    margin-bottom: 12px;
+    border-bottom: 3px solid var(--border);
+    padding-bottom: 8px;
   }
 
-  .text-block {
-    background: #0f172a;
+  .info-box {
+    background: var(--bg-card);
+    border: 3px solid var(--border);
     border-radius: 14px;
-    padding: 1.3rem 1.5rem;
-    margin: 1.2rem 0;
-    border-right: 6px solid var(--accent);
-    position: relative;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-size: 1.15rem;
+    line-height: 1.7;
   }
 
-  .speak-btn {
-    background: #1e40af;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 0.55rem 1.1rem;
-    font-size: 1.05rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.8rem;
-    transition: 0.2s;
-  }
-
-  .speak-btn:hover, .speak-btn:focus {
-    background: #2563eb;
-    outline: 3px solid var(--accent);
-  }
-
-  .elements {
+  /* Controls */
+  .controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.2rem;
-    justify-content: center;
-    margin: 2rem 0;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    background: var(--bg-card);
+    border: 3px solid var(--border);
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    outline: none;
+  }
+
+  .btn:hover, .btn:focus {
+    border-color: var(--accent);
+    background: #2c3a50;
+  }
+
+  .btn-primary {
+    background: #3a4d6a;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-hint {
+    border-color: var(--water);
+    color: var(--water);
+  }
+
+  .btn-success {
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  /* Station 1 */
+  .leaf-stage {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 30px;
+    height: 380px;
+  }
+
+  .big-leaf {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 280px;
+    background: var(--leaf);
+    border: 6px solid #2e7d32;
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.15);
+  }
+
+  .big-leaf::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    width: 6px;
+    height: 80%;
+    background: #2e7d32;
+    transform: translateX(-50%);
+    border-radius: 3px;
   }
 
   .element-btn {
-    width: 160px;
-    height: 160px;
-    border-radius: 24px;
-    border: 5px solid #fff;
-    font-size: 1.3rem;
-    font-weight: bold;
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 5px solid;
+    font-size: 2.4rem;
     cursor: pointer;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    transition: 0.25s;
-    color: #000;
+    transition: transform 0.2s, box-shadow 0.2s;
+    outline: none;
   }
 
   .element-btn:hover, .element-btn:focus {
-    transform: scale(1.08);
-    outline: 4px solid var(--accent);
+    transform: scale(1.12);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.25);
   }
 
-  .sun { background: #fbbf24; }
-  .water { background: #38bdf8; }
-  .co2 { background: #94a3b8; }
-
-  .leaf {
-    width: 220px;
-    height: 160px;
-    margin: 1.5rem auto;
-    background: #22c55e;
-    border-radius: 50% 0 50% 50%;
-    border: 6px solid #14532d;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #052e16;
-    transition: 0.4s;
+  .sun-btn {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff8e1;
+    border-color: var(--accent);
+    color: #f9a825;
   }
 
-  .leaf.glow {
-    background: #4ade80;
-    box-shadow: 0 0 40px #4ade80;
+  .water-btn {
+    bottom: 30px;
+    left: 20px;
+    background: #e1f5fe;
+    border-color: var(--water);
+    color: #0288d1;
+  }
+
+  .co2-btn {
+    bottom: 30px;
+    right: 20px;
+    background: #eceff1;
+    border-color: var(--co2);
+    color: #546e7a;
+  }
+
+  .water-line {
+    position: absolute;
+    bottom: 120px;
+    left: 65px;
+    width: 8px;
+    height: 0;
+    background: var(--water);
+    border-radius: 4px;
+    transition: height 1.2s ease;
+    opacity: 0;
+  }
+
+  .water-line.active {
+    height: 140px;
+    opacity: 1;
   }
 
   .feedback {
-    background: #172554;
-    border: 3px solid var(--blue);
-    border-radius: 14px;
-    padding: 1.2rem;
-    margin: 1.5rem 0;
+    text-align: center;
     font-size: 1.2rem;
-    min-height: 70px;
+    min-height: 48px;
+    margin-top: 12px;
+    color: var(--accent);
+    font-weight: 600;
   }
 
-  .choices {
+  /* Station 2 */
+  .factory-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    margin: 24px 0;
+  }
+
+  .source-pool {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-top: 1.5rem;
+    gap: 14px;
   }
 
-  .choice-btn {
-    background: #1e293b;
-    border: 4px solid var(--border);
-    color: var(--text);
-    padding: 1.1rem 1.5rem;
-    border-radius: 16px;
-    font-size: 1.25rem;
-    text-align: right;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .choice-btn:hover, .choice-btn:focus {
-    border-color: var(--accent);
-    background: #334155;
-  }
-
-  .choice-btn.correct {
-    border-color: var(--green);
-    background: #14532d;
-  }
-
-  .choice-btn.wrong {
-    border-color: #ef4444;
-    background: #7f1d1d;
-  }
-
-  .nav-btns {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 2.5rem;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .nav-btn {
-    background: var(--accent);
-    color: #000;
-    border: none;
-    padding: 0.9rem 1.8rem;
+  .drag-item {
+    width: 110px;
+    height: 70px;
+    border: 4px solid;
     border-radius: 14px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    cursor: pointer;
-    min-width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    transition: opacity 0.3s;
   }
 
-  .nav-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+  .drag-item.used {
+    opacity: 0.35;
+    pointer-events: none;
   }
 
-  .nav-btn.secondary {
-    background: #475569;
-    color: white;
+  .drag-water { background: #e1f5fe; border-color: var(--water); color: #0277bd; }
+  .drag-co2 { background: #eceff1; border-color: var(--co2); color: #455a64; }
+  .drag-sun { background: #fff8e1; border-color: var(--accent); color: #f57f17; }
+
+  .leaf-factory {
+    width: 200px;
+    height: 240px;
+    background: #3a5a3a;
+    border: 6px solid #2e7d32;
+    border-radius: 50% 50% 40% 40% / 55% 55% 45% 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 0.5s, box-shadow 0.5s;
   }
 
-  .summary-card {
-    background: #052e16;
-    border: 4px solid var(--green);
-    border-radius: 18px;
-    padding: 1.8rem;
+  .leaf-factory.ready {
+    background: var(--leaf-bright);
+    box-shadow: 0 0 40px rgba(125, 216, 125, 0.6);
+  }
+
+  .leaf-factory.dim {
+    background: #2a3a2a;
+    box-shadow: none;
+  }
+
+  .slots {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .slot {
+    width: 36px;
+    height: 36px;
+    border: 3px dashed #555;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.2);
+  }
+
+  .slot.filled {
+    border-style: solid;
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* Station 3 */
+  .outputs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 28px 0;
+  }
+
+  .output-card {
+    background: var(--bg-card);
+    border: 4px solid;
+    border-radius: 16px;
+    padding: 20px;
+    width: 240px;
     text-align: center;
-    font-size: 1.4rem;
-    line-height: 2;
+  }
+
+  .output-food {
+    border-color: var(--accent);
+  }
+
+  .output-oxygen {
+    border-color: var(--water);
+  }
+
+  .output-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  .quiz-box {
+    background: var(--bg-card);
+    border: 4px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 28px;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .quiz-opt {
+    background: #2c3a50;
+    border: 4px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 1.15rem;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s;
+  }
+
+  .quiz-opt:hover, .quiz-opt:focus {
+    border-color: var(--accent);
+  }
+
+  .quiz-opt.correct {
+    border-color: var(--success);
+    background: #1e3a2a;
+  }
+
+  .quiz-opt.wrong {
+    border-color: var(--danger);
+    background: #3a2020;
+  }
+
+  /* Station 4 */
+  .achievement {
+    background: linear-gradient(145deg, #2a3a2a, #1e2a1e);
+    border: 5px solid var(--success);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  .achievement h3 {
+    font-size: 1.8rem;
+    color: var(--success);
+    margin-bottom: 16px;
   }
 
   .equation {
-    font-size: 1.6rem;
-    font-weight: bold;
-    color: var(--accent);
-    margin: 1.2rem 0;
+    background: #121a16;
+    border: 3px solid var(--leaf);
+    border-radius: 14px;
+    padding: 20px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 20px 0;
+    line-height: 1.8;
   }
 
-  /* تحسينات لضعاف البصر */
-  button:focus, .element-btn:focus {
-    outline: 4px solid #fbbf24 !important;
-    outline-offset: 3px;
+  .eq-part {
+    display: inline-block;
+    margin: 4px 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  .eq-water { background: rgba(79,195,247,0.25); color: var(--water); }
+  .eq-co2 { background: rgba(176,190,197,0.25); color: #cfd8dc; }
+  .eq-sun { background: rgba(245,197,66,0.25); color: var(--accent); }
+  .eq-food { background: rgba(125,216,125,0.25); color: var(--leaf); }
+  .eq-o2 { background: rgba(79,195,247,0.25); color: var(--water); }
+
+  /* Footer nav */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #121a26;
+    border-top: 3px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 90;
+  }
+
+  .nav-bar .btn {
+    flex: 1;
+    max-width: 200px;
+  }
+
+  /* Accessibility helpers */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .title { font-size: 1.3rem; }
+    .station-btn { font-size: 0.85rem; min-width: 110px; }
+    .big-leaf { width: 180px; height: 230px; }
+    .element-btn { width: 74px; height: 74px; font-size: 2rem; }
+    .leaf-stage { height: 320px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🌿 مهمة مصنع الورقة الخضراء</h1>
-  <div class="progress" id="progress">
-    <div class="station-dot active" data-s="1">1</div>
-    <div class="station-dot" data-s="2">2</div>
-    <div class="station-dot" data-s="3">3</div>
-    <div class="station-dot" data-s="4">4</div>
-  </div>
+  <div class="title">🌿 مهمة مصنع الورقة الخضراء</div>
+  <nav class="progress-map" aria-label="خريطة تقدم الدرس">
+    <button class="station-btn active" data-station="1" aria-label="المحطة الأولى: اكتشاف مكونات المصنع">
+      <span class="num">١</span>اكتشاف المكونات
+    </button>
+    <button class="station-btn" data-station="2" aria-label="المحطة الثانية: تشغيل خط الإنتاج">
+      <span class="num">٢</span>تشغيل المصنع
+    </button>
+    <button class="station-btn" data-station="3" aria-label="المحطة الثالثة: مخرجات المصنع">
+      <span class="num">٣</span>المخرجات
+    </button>
+    <button class="station-btn" data-station="4" aria-label="المحطة الرابعة: بطاقة الإنجاز">
+      <span class="num">٤</span>الإنجاز
+    </button>
+  </nav>
 </header>
 
 <main>
-  <!-- المحطة 1 -->
-  <section class="station active" id="station1">
-    <h2>المحطة ١: اكتشاف مكونات المصنع</h2>
-
-    <div class="text-block" data-speak="أهلاً بك في مهمة مصنع الورقة الخضراء. النبات كائن ذاتي التغذية، يعني يصنع غذاءه بنفسه داخل الأوراق الخضراء بفضل مادة الكلوروفيل. عشان المصنع يشتغل محتاج ثلاثة عناصر أساسية: الماء والأملاح، غاز ثاني أكسيد الكربون، وضوء الشمس.">
-      <p>أهلاً بك في مهمة مصنع الورقة الخضراء.</p>
-      <p>النبات كائن <strong>ذاتي التغذية</strong>، يعني يصنع غذاءه بنفسه داخل الأوراق الخضراء بفضل مادة <strong>الكلوروفيل</strong>.</p>
-      <p>عشان المصنع يشتغل محتاج ٣ عناصر أساسية:</p>
-      <ul style="margin: 0.8rem 1.5rem;">
-        <li>الماء والأملاح</li>
-        <li>غاز ثاني أكسيد الكربون</li>
-        <li>ضوء الشمس</li>
-      </ul>
-      <button class="speak-btn" onclick="speakFromBtn(this)">🔊 اسمع الشرح</button>
+  <!-- ========== المحطة 1 ========== -->
+  <section class="station active" id="station1" aria-labelledby="h1">
+    <h2 id="h1">المحطة ١ — اكتشاف مكونات المصنع</h2>
+    <div class="info-box">
+      النبات كائن <strong>ذاتي التغذية</strong> يصنع غذاءه بنفسه داخل الأوراق الخضراء بفضل مادة <strong>الكلوروفيل</strong>.  
+      يحتاج إلى ثلاثة عناصر أساسية: <strong>الماء والأملاح</strong>، <strong>ثاني أكسيد الكربون</strong>، و<strong>ضوء الشمس</strong>.
     </div>
 
-    <div class="leaf" id="leaf1">الورقة الخضراء</div>
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-explain1">🔊 اسمع الشرح</button>
+      <button class="btn btn-hint" id="btn-hint1">💡 تلميح</button>
+    </div>
 
-    <p style="text-align:center; margin-bottom:1rem;">اضغط على كل عنصر لتسمع دوره:</p>
+    <div class="leaf-stage" role="img" aria-label="ورقة نبات كبيرة مع ثلاثة أزرار حولها">
+      <div class="water-line" id="waterLine"></div>
+      <div class="big-leaf" id="bigLeaf"></div>
 
-    <div class="elements">
-      <button class="element-btn sun" onclick="explainElement('sun')">
-        ☀️<br>الشمس
+      <button class="element-btn sun-btn" id="btnSun1" aria-label="ضوء الشمس">
+        ☀️
       </button>
-      <button class="element-btn water" onclick="explainElement('water')">
-        💧<br>الماء
+      <button class="element-btn water-btn" id="btnWater1" aria-label="الماء">
+        💧
       </button>
-      <button class="element-btn co2" onclick="explainElement('co2')">
-        🌬️<br>ثاني أكسيد الكربون
+      <button class="element-btn co2-btn" id="btnCo21" aria-label="ثاني أكسيد الكربون">
+        🌬️
       </button>
     </div>
 
-    <div class="feedback" id="feedback1">اضغط على أي عنصر لتسمع الشرح...</div>
-
-    <div class="nav-btns">
-      <button class="nav-btn secondary" disabled>السابق</button>
-      <button class="nav-btn" onclick="goTo(2)">التالي →</button>
-    </div>
+    <p class="feedback" id="feedback1" aria-live="polite"></p>
   </section>
 
-  <!-- المحطة 2 -->
-  <section class="station" id="station2">
-    <h2>المحطة ٢: تشغيل خط الإنتاج</h2>
-
-    <div class="text-block" data-speak="الآن هنشغل المصنع. اسحب أو اضغط على العناصر الثلاثة بالترتيب وأدخلها داخل الورقة. لو نسيت أي عنصر، المصنع مش هيشتغل.">
-      <p>الآن هنشغل المصنع.</p>
-      <p>اضغط على العناصر الثلاثة وأدخلها داخل الورقة. لو نسيت أي عنصر، المصنع مش هيشتغل.</p>
-      <button class="speak-btn" onclick="speakFromBtn(this)">🔊 اسمع الشرح</button>
+  <!-- ========== المحطة 2 ========== -->
+  <section class="station" id="station2" aria-labelledby="h2">
+    <h2 id="h2">المحطة ٢ — تشغيل خط الإنتاج</h2>
+    <div class="info-box">
+      داخل الورقة يحدث تفاعل بين الماء وثاني أكسيد الكربون بمساعدة ضوء الشمس، فينتج <strong>غذاء النبات (سكر/نشا)</strong> وينطلق <strong>غاز الأكسجين</strong>.
     </div>
 
-    <div class="leaf" id="leaf2">المصنع جاهز؟</div>
-
-    <div class="elements">
-      <button class="element-btn water" id="btnWater" onclick="addIngredient('water')">💧 أضف الماء</button>
-      <button class="element-btn co2" id="btnCO2" onclick="addIngredient('co2')">🌬️ أضف الهواء</button>
-      <button class="element-btn sun" id="btnSun" onclick="addIngredient('sun')">☀️ أضف الشمس</button>
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-explain2">🔊 اسمع الشرح</button>
+      <button class="btn btn-hint" id="btn-hint2">💡 تلميح</button>
+      <button class="btn" id="btn-reset2">إعادة</button>
     </div>
 
-    <div class="feedback" id="feedback2">ابدأ بإضافة المكونات...</div>
-
-    <div class="nav-btns">
-      <button class="nav-btn secondary" onclick="goTo(1)">← السابق</button>
-      <button class="nav-btn" id="next2" onclick="goTo(3)" disabled>التالي →</button>
-    </div>
-  </section>
-
-  <!-- المحطة 3 -->
-  <section class="station" id="station3">
-    <h2>المحطة ٣: مخرجات المصنع</h2>
-
-    <div class="text-block" data-speak="لما المصنع يشتغل، بينتج حاجتين مهمتين: أولاً غذاء النبات وهو السكر، بينتقل لباقي أجزاء النبات عشان ينمو. ثانياً غاز الأكسجين، بينطلق في الهواء وتنفسه الكائنات الحية.">
-      <p>لما المصنع يشتغل، بينتج حاجتين مهمتين:</p>
-      <ol style="margin: 0.8rem 1.5rem;">
-        <li><strong>غذاء النبات (السكر)</strong> → بينتقل لباقي أجزاء النبات عشان ينمو.</li>
-        <li><strong>غاز الأكسجين</strong> → بينطلق في الهواء وتنفسه الكائنات الحية.</li>
-      </ol>
-      <button class="speak-btn" onclick="speakFromBtn(this)">🔊 اسمع الشرح</button>
-    </div>
-
-    <div class="text-block" data-speak="سؤال سريع: تخيل إننا حطينا نبتة خضراء جوه صندوق مقفول تمامًا عن الضوء لمدة أسبوع. تفتكر إيه اللي هيحصل لأوراقها؟">
-      <p><strong>سؤال سريع:</strong></p>
-      <p>تخيل إننا حطينا نبتة خضراء جوه صندوق مقفول تمامًا عن الضوء لمدة أسبوع..<br>
-      تفتكر إيه اللي هيحصل لأوراقها؟</p>
-      <button class="speak-btn" onclick="speakFromBtn(this)">🔊 اسمع السؤال</button>
-    </div>
-
-    <div class="choices">
-      <button class="choice-btn" onclick="checkAnswer(this, false)">الأوراق هتفضل خضراء زي ما هي</button>
-      <button class="choice-btn" onclick="checkAnswer(this, true)">الأوراق هتصفر وتموت لأن المصنع توقف بدون ضوء</button>
-    </div>
-
-    <div class="feedback" id="feedback3"></div>
-
-    <div class="nav-btns">
-      <button class="nav-btn secondary" onclick="goTo(2)">← السابق</button>
-      <button class="nav-btn" id="next3" onclick="goTo(4)" disabled>التالي →</button>
-    </div>
-  </section>
-
-  <!-- المحطة 4 -->
-  <section class="station" id="station4">
-    <h2>المحطة ٤: بطاقة الإنجاز</h2>
-
-    <div class="text-block" data-speak="مبروك! أنهيت المهمة بنجاح. الملخص النهائي: ماء زائد ثاني أكسيد الكربون زائد ضوء الشمس، داخل الورقة الخضراء، يساوي غذاء النبات زائد أكسجين.">
-      <p>مبروك! أنهيت المهمة بنجاح 🎉</p>
-      <button class="speak-btn" onclick="speakFromBtn(this)">🔊 اسمع الملخص</button>
-    </div>
-
-    <div class="summary-card">
-      <div class="equation">
-        ماء + ثاني أكسيد الكربون + ضوء الشمس<br>
-        (داخل الورقة الخضراء)<br>
-        =<br>
-        غذاء النبات + أكسجين
+    <div class="factory-area">
+      <div class="source-pool">
+        <div class="drag-item drag-water" draggable="true" data-type="water" tabindex="0" role="button" aria-label="الماء - اسحب إلى الورقة">💧 ماء</div>
+        <div class="drag-item drag-co2" draggable="true" data-type="co2" tabindex="0" role="button" aria-label="ثاني أكسيد الكربون - اسحب إلى الورقة">🌬️ CO₂</div>
+        <div class="drag-item drag-sun" draggable="true" data-type="sun" tabindex="0" role="button" aria-label="ضوء الشمس - اسحب إلى الورقة">☀️ شمس</div>
       </div>
-      <p>ده قانون الحياة على كوكب الأرض.</p>
+
+      <div class="leaf-factory" id="leafFactory" aria-label="مصنع الورقة">
+        <span style="font-size:2.5rem;">🍃</span>
+        <div class="slots">
+          <div class="slot" id="slotWater" title="مكان الماء"></div>
+          <div class="slot" id="slotCo2" title="مكان ثاني أكسيد الكربون"></div>
+          <div class="slot" id="slotSun" title="مكان الشمس"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="nav-btns" style="justify-content:center;">
-      <button class="nav-btn secondary" onclick="goTo(1)">ابدأ من جديد</button>
+    <p class="feedback" id="feedback2" aria-live="polite"></p>
+    <p style="text-align:center; margin-top:8px; color:#90a4ae; font-size:0.95rem;">
+      يمكنك الضغط على العناصر أو سحبها إلى الورقة
+    </p>
+  </section>
+
+  <!-- ========== المحطة 3 ========== -->
+  <section class="station" id="station3" aria-labelledby="h3">
+    <h2 id="h3">المحطة ٣ — مخرجات المصنع</h2>
+    <div class="info-box">
+      نواتج عملية البناء الضوئي:
+      <br>١) <strong>غذاء النبات</strong> (سكر) ينتقل إلى باقي أجزاء النبات للنمو.
+      <br>٢) <strong>غاز الأكسجين</strong> ينطلق في الهواء لتتنفسه الكائنات الحية.
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-explain3">🔊 اسمع الشرح</button>
+    </div>
+
+    <div class="outputs">
+      <div class="output-card output-food" tabindex="0" role="button" aria-label="غذاء النبات">
+        <div class="output-icon">🍬</div>
+        <strong>غذاء النبات</strong>
+        <p style="margin-top:8px; font-size:1rem;">ينتقل عبر الساق إلى الجذور والأوراق الأخرى</p>
+      </div>
+      <div class="output-card output-oxygen" tabindex="0" role="button" aria-label="غاز الأكسجين">
+        <div class="output-icon">💨</div>
+        <strong>الأكسجين</strong>
+        <p style="margin-top:8px; font-size:1rem;">ينطلق في الهواء لنتنفسه نحن والكائنات الحية</p>
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <p style="font-size:1.2rem; font-weight:600;" id="quizQuestion">
+        تخيل إننا حطينا نبتة خضراء جوه صندوق مقفول تماماً عن الضوء لمدة أسبوع.. تفتكر إيه اللي هيحصل لأوراقها؟
+      </p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false" id="optA">
+          هتفضل خضراء ويزداد نموها لأن الصندوق يحميها
+        </button>
+        <button class="quiz-opt" data-correct="true" id="optB">
+          هتصفر أو تبهت لأن الضوء ضروري لعملية البناء الضوئي
+        </button>
+      </div>
+      <p class="feedback" id="feedback3" aria-live="polite" style="margin-top:16px;"></p>
+    </div>
+  </section>
+
+  <!-- ========== المحطة 4 ========== -->
+  <section class="station" id="station4" aria-labelledby="h4">
+    <h2 id="h4">المحطة ٤ — بطاقة الإنجاز</h2>
+
+    <div class="achievement">
+      <h3>🎉 أحسنت! أكملت المهمة</h3>
+      <p style="font-size:1.2rem; margin-bottom:12px;">
+        أنت الآن تعرف كيف يعمل مصنع الورقة الخضراء.
+      </p>
+
+      <div class="equation" id="equationBox">
+        <span class="eq-part eq-water">ماء</span> +
+        <span class="eq-part eq-co2">ثاني أكسيد الكربون</span> +
+        <span class="eq-part eq-sun">ضوء الشمس</span>
+        <br>
+        <span style="font-size:1.5rem;">↓ داخل الورقة الخضراء ↓</span>
+        <br>
+        <span class="eq-part eq-food">غذاء النبات</span> +
+        <span class="eq-part eq-o2">أكسجين</span>
+      </div>
+
+      <button class="btn btn-primary" id="btn-read-eq" style="margin-top:12px; font-size:1.15rem;">
+        🔊 اقرأ المعادلة بصوت عالٍ
+      </button>
+    </div>
+
+    <div class="info-box" style="margin-top:24px;">
+      <strong>ملخص الرحلة:</strong><br>
+      النبات يصنع غذاءه بنفسه باستخدام الماء وثاني أكسيد الكربون وضوء الشمس داخل الأوراق الخضراء.  
+      الناتج غذاء للنبات وأكسجين للحياة.
     </div>
   </section>
 </main>
 
-<script>
-  // ========== إعدادات الصوت ==========
-  let currentUtterance = null;
-  const preferredRate = 0.9;   // أبطأ شوية عشان الوضوح
-  const preferredPitch = 1.0;
+<nav class="nav-bar" aria-label="تنقل بين المحطات">
+  <button class="btn" id="btnPrev">← السابق</button>
+  <button class="btn btn-success" id="btnNext">التالي →</button>
+</nav>
 
-  function getArabicVoice() {
-    const voices = speechSynthesis.getVoices();
-    // نحاول نلاقي صوت عربي واضح
-    return voices.find(v => v.lang.startsWith('ar') && (v.name.includes('Google') || v.name.includes('Microsoft') || v.name.includes('Arabic')))
-        || voices.find(v => v.lang.startsWith('ar'))
-        || null;
+<script>
+(function () {
+  // ========== TTS ==========
+  let arabicVoice = null;
+  let voicesReady = false;
+
+  function loadVoices() {
+    const voices = window.speechSynthesis.getVoices();
+    arabicVoice = voices.find(v => v.lang.startsWith('ar')) ||
+                  voices.find(v => v.lang.includes('ar')) ||
+                  null;
+    voicesReady = true;
   }
 
-  function speak(text, force = false) {
-    if (!text) return;
-    if (speechSynthesis.speaking && !force) return;
+  if (window.speechSynthesis) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
 
-    speechSynthesis.cancel();
+  function speak(text, rate = 0.85) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ar-SA';
-    u.rate = preferredRate;
-    u.pitch = preferredPitch;
-    u.volume = 1;
-
-    const voice = getArabicVoice();
-    if (voice) u.voice = voice;
-
-    currentUtterance = u;
-    speechSynthesis.speak(u);
+    u.rate = rate;
+    u.pitch = 1;
+    if (arabicVoice) u.voice = arabicVoice;
+    window.speechSynthesis.speak(u);
   }
 
-  function speakFromBtn(btn) {
-    const block = btn.closest('.text-block');
-    const text = block.getAttribute('data-speak') || block.innerText;
-    speak(text, true);
+  function speakSafe(text) {
+    try { speak(text); } catch (e) { console.warn('TTS unavailable'); }
   }
 
-  // تحميل الأصوات (مهم على بعض المتصفحات)
-  speechSynthesis.onvoiceschanged = () => {};
+  // ========== Web Audio Cues ==========
+  let audioCtx = null;
+  function getCtx() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    return audioCtx;
+  }
 
-  // ========== التنقل بين المحطات ==========
+  function playTone(freq, duration, type = 'sine', volume = 0.15) {
+    try {
+      const ctx = getCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(volume, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function playWater() {
+    playTone(220, 0.15, 'sine', 0.12);
+    setTimeout(() => playTone(180, 0.2, 'sine', 0.1), 80);
+    setTimeout(() => playTone(160, 0.25, 'sine', 0.08), 160);
+  }
+
+  function playAir() {
+    playTone(400, 0.3, 'triangle', 0.08);
+    setTimeout(() => playTone(350, 0.25, 'triangle', 0.06), 100);
+  }
+
+  function playSun() {
+    playTone(523, 0.2, 'sine', 0.12);
+    setTimeout(() => playTone(659, 0.25, 'sine', 0.1), 120);
+  }
+
+  function playSuccess() {
+    playTone(523, 0.15, 'sine', 0.12);
+    setTimeout(() => playTone(659, 0.15, 'sine', 0.12), 140);
+    setTimeout(() => playTone(784, 0.3, 'sine', 0.14), 280);
+  }
+
+  function playReaction() {
+    playTone(440, 0.12, 'sine', 0.1);
+    setTimeout(() => playTone(554, 0.12, 'sine', 0.1), 100);
+    setTimeout(() => playTone(659, 0.2, 'sine', 0.12), 200);
+  }
+
+  // ========== State ==========
   let currentStation = 1;
-  const ingredients = { water: false, co2: false, sun: false };
+  const completed = { 1: false, 2: false, 3: false, 4: false };
+  const station1Done = { water: false, sun: false, co2: false };
+  let station2 = { water: false, co2: false, sun: false };
+
+  // ========== Navigation ==========
+  const stationBtns = document.querySelectorAll('.station-btn');
+  const stations = document.querySelectorAll('.station');
 
   function goTo(n) {
-    // إيقاف أي كلام شغال
-    speechSynthesis.cancel();
-
-    document.querySelectorAll('.station').forEach(s => s.classList.remove('active'));
-    document.getElementById('station' + n).classList.add('active');
-
-    // تحديث شريط التقدم
-    document.querySelectorAll('.station-dot').forEach(dot => {
-      const s = parseInt(dot.dataset.s);
-      dot.classList.remove('active', 'done');
-      if (s === n) dot.classList.add('active');
-      else if (s < n) dot.classList.add('done');
-    });
-
     currentStation = n;
-
-    // قراءة تلقائية عند الدخول للمحطة
-    setTimeout(() => {
-      const firstBlock = document.querySelector(`#station${n} .text-block`);
-      if (firstBlock) {
-        const text = firstBlock.getAttribute('data-speak');
-        speak(text);
-      }
-    }, 400);
-  }
-
-  // ========== المحطة 1 ==========
-  function explainElement(type) {
-    let text = '';
-    if (type === 'sun') {
-      text = 'ضوء الشمس هو مصدر الطاقة اللي بيشغل المصنع كله. بدون ضوء الشمس العملية مش هتتم.';
-    } else if (type === 'water') {
-      text = 'يمتص الجذر الماء والأملاح من التربة ويرسلها عبر الساق إلى الورقة.';
-    } else if (type === 'co2') {
-      text = 'النبات بياخد غاز ثاني أكسيد الكربون من الهواء عن طريق فتحات صغيرة في الورقة اسمها الثغور.';
-    }
-    document.getElementById('feedback1').textContent = text;
-    speak(text, true);
-  }
-
-  // ========== المحطة 2 ==========
-  function addIngredient(type) {
-    ingredients[type] = true;
-    document.getElementById('btn' + type.charAt(0).toUpperCase() + type.slice(1)).disabled = true;
-    document.getElementById('btn' + type.charAt(0).toUpperCase() + type.slice(1)).style.opacity = '0.5';
-
-    const allAdded = ingredients.water && ingredients.co2 && ingredients.sun;
-    const hasEnergy = ingredients.sun;
-    const hasMaterials = ingredients.water && ingredients.co2;
-
-    let msg = '';
-    if (allAdded) {
-      msg = 'ممتاز! كل المكونات وصلت. المصنع شغال دلوقتي وبينتج الغذاء والأكسجين.';
-      document.getElementById('leaf2').classList.add('glow');
-      document.getElementById('leaf2').textContent = 'المصنع شغال!';
-      document.getElementById('next2').disabled = false;
-      speak(msg, true);
-    } else if (hasMaterials && !hasEnergy) {
-      msg = 'المكونات وصلت، لكن المصنع متوقف! ينقصنا مصدر الطاقة اللي بيشغل العملية، وهو ضوء الشمس.';
-      speak(msg, true);
-    } else {
-      msg = 'تم إضافة العنصر. كمل باقي المكونات.';
-      speak(msg);
-    }
-    document.getElementById('feedback2').textContent = msg;
-  }
-
-  // ========== المحطة 3 ==========
-  function checkAnswer(btn, isCorrect) {
-    document.querySelectorAll('.choice-btn').forEach(b => {
-      b.disabled = true;
-      b.classList.remove('correct', 'wrong');
+    stations.forEach(s => s.classList.remove('active'));
+    document.getElementById('station' + n).classList.add('active');
+    stationBtns.forEach(b => {
+      b.classList.remove('active');
+      if (parseInt(b.dataset.station) === n) b.classList.add('active');
+      if (completed[b.dataset.station]) b.classList.add('done');
     });
+    document.getElementById('btnPrev').disabled = n === 1;
+    document.getElementById('btnNext').textContent = n === 4 ? 'إنهاء' : 'التالي →';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-    if (isCorrect) {
-      btn.classList.add('correct');
-      const msg = 'إجابة صحيحة! بدون ضوء الشمس، الكلوروفيل بيتحلل والأوراق بتصفر وتموت لأن مصنع الغذاء توقف.';
-      document.getElementById('feedback3').textContent = msg;
-      document.getElementById('next3').disabled = false;
-      speak(msg, true);
+  stationBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = parseInt(btn.dataset.station);
+      speakSafe('المحطة ' + n);
+      goTo(n);
+    });
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', () => {
+    if (currentStation > 1) goTo(currentStation - 1);
+  });
+
+  document.getElementById('btnNext').addEventListener('click', () => {
+    if (currentStation < 4) {
+      goTo(currentStation + 1);
     } else {
-      btn.classList.add('wrong');
-      const msg = 'للأسف غلط. بدون ضوء الشمس المصنع بيتوقف، والأوراق بتصفر وتموت.';
-      document.getElementById('feedback3').textContent = msg;
-      speak(msg, true);
-      // نسمح بإعادة المحاولة بعد ثانيتين
+      speakSafe('أحسنت! انتهيت من مهمة مصنع الورقة الخضراء.');
+    }
+  });
+
+  // ========== Station 1 ==========
+  document.getElementById('btnWater1').addEventListener('click', () => {
+    playWater();
+    document.getElementById('waterLine').classList.add('active');
+    station1Done.water = true;
+    const msg = 'يمتص الجذر الماء والأملاح من التربة ويرسلها عبر الساق إلى الورقة.';
+    document.getElementById('feedback1').textContent = msg;
+    speakSafe(msg);
+    checkStation1();
+  });
+
+  document.getElementById('btnSun1').addEventListener('click', () => {
+    playSun();
+    station1Done.sun = true;
+    const msg = 'ضوء الشمس هو مصدر الطاقة الذي يشغّل مصنع الورقة.';
+    document.getElementById('feedback1').textContent = msg;
+    speakSafe(msg);
+    checkStation1();
+  });
+
+  document.getElementById('btnCo21').addEventListener('click', () => {
+    playAir();
+    station1Done.co2 = true;
+    const msg = 'تدخل الأوراق غاز ثاني أكسيد الكربون من الهواء عبر فتحات صغيرة تسمى الثغور.';
+    document.getElementById('feedback1').textContent = msg;
+    speakSafe(msg);
+    checkStation1();
+  });
+
+  function checkStation1() {
+    if (station1Done.water && station1Done.sun && station1Done.co2) {
+      completed[1] = true;
+      playSuccess();
       setTimeout(() => {
-        document.querySelectorAll('.choice-btn').forEach(b => b.disabled = false);
-        btn.classList.remove('wrong');
-      }, 2500);
+        document.getElementById('feedback1').textContent = 'ممتاز! عرفت المكونات الثلاثة. انتقل للمحطة التالية.';
+        speakSafe('ممتاز! عرفت المكونات الثلاثة. انتقل للمحطة التالية.');
+      }, 600);
     }
   }
 
-  // بدء التشغيل
-  window.onload = () => {
-    // قراءة تلقائية للمحطة الأولى
+  document.getElementById('btn-explain1').addEventListener('click', () => {
+    speakSafe('النبات كائن ذاتي التغذية يصنع غذاءه بنفسه داخل الأوراق الخضراء بفضل الكلوروفيل. يحتاج إلى الماء والأملاح، وثاني أكسيد الكربون، وضوء الشمس.');
+  });
+
+  document.getElementById('btn-hint1').addEventListener('click', () => {
+    speakSafe('اضغط على كل زر من الأزرار الثلاثة حول الورقة لتعرف دور كل عنصر.');
+  });
+
+  // Hover/focus announcements for station 1 buttons
+  ['btnSun1', 'btnWater1', 'btnCo21'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('focus', () => {
+      const labels = {
+        btnSun1: 'ضوء الشمس، مصدر الطاقة',
+        btnWater1: 'الماء، يمتصه الجذر من التربة',
+        btnCo21: 'ثاني أكسيد الكربون، يدخل من الهواء'
+      };
+      speakSafe(labels[id]);
+    });
+  });
+
+  // ========== Station 2 ==========
+  const dragItems = document.querySelectorAll('.drag-item');
+  const leafFactory = document.getElementById('leafFactory');
+
+  function addToFactory(type) {
+    if (station2[type]) return;
+    station2[type] = true;
+    document.querySelector(`.drag-item[data-type="${type}"]`).classList.add('used');
+
+    if (type === 'water') {
+      document.getElementById('slotWater').classList.add('filled');
+      playWater();
+    } else if (type === 'co2') {
+      document.getElementById('slotCo2').classList.add('filled');
+      playAir();
+    } else if (type === 'sun') {
+      document.getElementById('slotSun').classList.add('filled');
+      playSun();
+    }
+
+    updateFactoryState();
+  }
+
+  function updateFactoryState() {
+    const hasWater = station2.water;
+    const hasCo2 = station2.co2;
+    const hasSun = station2.sun;
+
+    if (hasWater && hasCo2 && !hasSun) {
+      leafFactory.classList.remove('ready');
+      leafFactory.classList.add('dim');
+      const msg = 'المكونات وصلت، لكن المصنع متوقف! ينقصنا مصدر الطاقة الذي يشغّل العملية.';
+      document.getElementById('feedback2').textContent = msg;
+      speakSafe(msg);
+    } else if (hasWater && hasCo2 && hasSun) {
+      leafFactory.classList.remove('dim');
+      leafFactory.classList.add('ready');
+      playReaction();
+      completed[2] = true;
+      const msg = 'رائع! المصنع يعمل الآن. الماء وثاني أكسيد الكربون يتفاعلان في وجود ضوء الشمس لإنتاج الغذاء والأكسجين.';
+      document.getElementById('feedback2').textContent = msg;
+      speakSafe(msg);
+      playSuccess();
+    } else if (hasWater || hasCo2 || hasSun) {
+      leafFactory.classList.remove('ready', 'dim');
+      document.getElementById('feedback2').textContent = 'جيد، استمر في إضافة العناصر.';
+    }
+  }
+
+  // Click to add
+  dragItems.forEach(item => {
+    item.addEventListener('click', () => addToFactory(item.dataset.type));
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        addToFactory(item.dataset.type);
+      }
+    });
+  });
+
+  // Drag & drop
+  dragItems.forEach(item => {
+    item.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', item.dataset.type);
+    });
+  });
+
+  leafFactory.addEventListener('dragover', e => e.preventDefault());
+  leafFactory.addEventListener('drop', e => {
+    e.preventDefault();
+    const type = e.dataTransfer.getData('text/plain');
+    if (type) addToFactory(type);
+  });
+
+  document.getElementById('btn-reset2').addEventListener('click', () => {
+    station2 = { water: false, co2: false, sun: false };
+    dragItems.forEach(i => i.classList.remove('used'));
+    document.querySelectorAll('.slot').forEach(s => s.classList.remove('filled'));
+    leafFactory.classList.remove('ready', 'dim');
+    document.getElementById('feedback2').textContent = '';
+    speakSafe('تم إعادة المحطة.');
+  });
+
+  document.getElementById('btn-explain2').addEventListener('click', () => {
+    speakSafe('ضع الماء وثاني أكسيد الكربون وضوء الشمس داخل الورقة. بدون الشمس يتوقف المصنع.');
+  });
+
+  document.getElementById('btn-hint2').addEventListener('click', () => {
+    speakSafe('اضغط أو اسحب العناصر الثلاثة كلها إلى الورقة. لا تنسَ الشمس!');
+  });
+
+  // ========== Station 3 ==========
+  document.querySelectorAll('.output-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const isFood = card.classList.contains('output-food');
+      if (isFood) {
+        playTone(392, 0.2, 'sine', 0.1);
+        speakSafe('غذاء النبات ينتقل إلى باقي أجزاء النبات للنمو.');
+      } else {
+        playAir();
+        speakSafe('غاز الأكسجين ينطلق في الهواء لتتنفسه الكائنات الحية.');
+      }
+    });
+  });
+
+  document.getElementById('btn-explain3').addEventListener('click', () => {
+    speakSafe('نواتج البناء الضوئي هي غذاء النبات الذي ينتقل لباقي الأجزاء، وغاز الأكسجين الذي نتنفسه.');
+  });
+
+  // Quiz
+  const quizOpts = document.querySelectorAll('.quiz-opt');
+  let quizAnswered = false;
+
+  quizOpts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const correct = opt.dataset.correct === 'true';
+
+      quizOpts.forEach(o => {
+        o.disabled = true;
+        if (o.dataset.correct === 'true') o.classList.add('correct');
+        else if (o === opt) o.classList.add('wrong');
+      });
+
+      if (correct) {
+        playSuccess();
+        completed[3] = true;
+        const msg = 'إجابة صحيحة! بدون ضوء الشمس لا تحدث عملية البناء الضوئي، فتبهت الأوراق وتتوقف عن صنع الغذاء.';
+        document.getElementById('feedback3').textContent = msg;
+        speakSafe(msg);
+      } else {
+        playTone(200, 0.3, 'sawtooth', 0.08);
+        const msg = 'ليس صحيحاً. بدون ضوء الشمس يتوقف مصنع الورقة، فتصفر الأوراق أو تبهت.';
+        document.getElementById('feedback3').textContent = msg;
+        speakSafe(msg);
+        // still mark station as done after explanation
+        setTimeout(() => { completed[3] = true; }, 1500);
+      }
+    });
+  });
+
+  // ========== Station 4 ==========
+  document.getElementById('btn-read-eq').addEventListener('click', () => {
+    speakSafe('ماء زائد ثاني أكسيد الكربون زائد ضوء الشمس، داخل الورقة الخضراء، ينتجان غذاء النبات وأكسجين.');
+  });
+
+  // Mark station 4 complete when visited
+  const observer = new MutationObserver(() => {
+    if (document.getElementById('station4').classList.contains('active')) {
+      if (!completed[4]) {
+        completed[4] = true;
+        playSuccess();
+        setTimeout(() => playTone(784, 0.4, 'sine', 0.12), 400);
+      }
+    }
+  });
+  observer.observe(document.getElementById('station4'), { attributes: true, attributeFilter: ['class'] });
+
+  // Initial welcome
+  window.addEventListener('load', () => {
     setTimeout(() => {
-      const first = document.querySelector('#station1 .text-block');
-      if (first) speak(first.getAttribute('data-speak'));
+      speakSafe('مرحباً بك في مهمة مصنع الورقة الخضراء. ابدأ من المحطة الأولى.');
     }, 800);
-  };
+  });
+
+})();
 </script>
 </body>
-  </html>
+    </html>
